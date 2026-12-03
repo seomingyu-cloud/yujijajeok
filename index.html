@@ -269,6 +269,7 @@ h3{font-size:12px;letter-spacing:.12em;color:var(--mute);font-weight:600;margin:
 .ex-facts small{font-size:11px;color:var(--mute)}
 .ex-tbl{display:flex;flex-wrap:wrap;gap:6px}
 .ex-tbl span{font-size:12px;padding:3px 8px;border-radius:8px;background:var(--bg);color:var(--mute)}
+.ex-tbl span.off{text-decoration:line-through;opacity:.6}
 .ex-tbl span.on{background:var(--cin-soft);color:var(--cin);font-weight:600}
 .q-big.ex-word{font-size:60px;letter-spacing:.04em}
 .ex-chs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -286,6 +287,53 @@ h3{font-size:12px;letter-spacing:.12em;color:var(--mute);font-weight:600;margin:
 .ex-ov{margin-top:2px;font-size:13px;color:var(--cin);text-decoration:underline;text-underline-offset:3px;padding:4px}
 
 .hun-mod{font-size:12.5px;color:var(--mute);margin-top:1px}
+.ex-ask{margin:0 0 6px}
+.ex-hint{font-size:14px;color:var(--mute);margin:6px 0 12px}
+.ex-pads{display:flex;gap:12px;justify-content:center;margin:4px 0 8px}
+.ex-slot{display:flex;flex-direction:column;align-items:center;gap:2px}.ex-slot small{font-size:11px;color:var(--mute);min-height:14px}
+.ex-pad{touch-action:none;border:1.5px solid var(--line);border-radius:12px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,var(--bg)}
+.ex-pad.act{border-color:var(--ink)}
+.ex-pad.right{border-color:var(--verd);background-color:var(--verd-soft)}.ex-pad.wrong{border-color:var(--cin);background-color:var(--cin-soft)}
+.ex-pads .ex-in{max-width:260px;font-family:var(--serif);font-size:28px}
+.ex-tools{display:flex;justify-content:space-between;gap:6px;margin:4px 0 10px}.ex-tools .l,.ex-tools .r{display:flex;gap:6px}
+.ex-tools .btn{font-size:12.5px;padding:7px 9px;white-space:nowrap}
+.ex-go-row{display:flex;gap:8px}.ex-go-row .btn{flex:1}.ex-go-row .ex-go{flex:2}
+.ex-sol{display:flex;gap:6px;justify-content:center;margin:8px 0 2px}
+.ex-sol span{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1.1;padding:0 6px;border-radius:8px}
+.ex-sol span.no{color:var(--cin)}
+
+.q-big.ex-hb{font-size:40px;font-family:inherit;margin:4px 0 10px}
+.ex-sent{font-size:19px;line-height:1.7;margin:6px 4px 16px;word-break:keep-all;text-align:center}
+.ex-sent u{font-family:var(--serif);font-weight:700;text-decoration-thickness:2px;text-underline-offset:5px;padding:0 1px}
+
+.ex-timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}.ex-timer.low{color:var(--cin)}
+.ex-mres{text-align:center}
+.ex-seal{display:inline-block;font-family:var(--serif);font-size:30px;font-weight:700;color:var(--mute);border:3px solid currentColor;border-radius:10px;padding:2px 12px;margin:4px 0 10px;transform:rotate(-4deg)}
+.ex-seal.ok{color:var(--cin)}
+.ex-brk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px;text-align:left}
+.ex-brk div{display:flex;justify-content:space-between;background:var(--bg);border-radius:8px;padding:6px 10px;font-size:13px}
+.ex-wl{display:flex;flex-direction:column;gap:8px}
+.ex-wi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ex-wi.fixed{opacity:.6}
+.ex-wq{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}.ex-wq small{font-size:11px;color:var(--cin);flex:0 0 auto}.ex-wq span{font-size:15px}
+.ex-wa{display:flex;gap:8px;align-items:center;font-size:14px;margin:2px 0}.ex-wa .lab{font-size:11px;color:var(--mute);width:34px;flex:0 0 auto}
+.ex-wa b{font-family:var(--serif);font-size:18px}.ex-wa .mine{color:var(--cin)}
+.ex-wimg{height:48px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.ex-chs.left{justify-content:flex-start;margin-top:6px}
+.ex-hist{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.ex-hist small{font-size:11px;color:var(--mute)}
+.ex-hist div{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}.ex-hist b.ok{color:var(--cin)}
+
+.ex-ta{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.ex-ta:focus{outline:none;border-color:var(--cin)}.ex-ta.right{border-color:var(--verd)}.ex-ta.wrong{border-color:var(--cin)}
+.ex-model{background:var(--verd-soft);border-radius:10px;padding:10px 12px;margin:4px 0 8px;text-align:left}.ex-model small{display:block;font-size:11px;color:var(--verd)}.ex-model b{font-size:15px}
+.ex-wa b.sm{font-family:inherit;font-size:14px;font-weight:600}
+
+.ex-pilw{display:flex;justify-content:center;margin:4px 0}
+.ex-pil{width:180px;height:180px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.ex-pil path{fill:var(--mute)}.ex-pil path.hi{fill:var(--cin)}
+.ex-unit{align-self:center;font-size:15px;color:var(--mute)}
+.ex-pilans{display:flex;justify-content:center;margin:8px 0}
+
 /* shell */
 .plastron{position:relative;margin:4px auto 18px;width:100%;max-width:420px;aspect-ratio:.72;
   background:radial-gradient(ellipse at 50% 40%,var(--shell) 55%,var(--shell-edge) 100%);
@@ -828,17 +876,20 @@ const EXG=GR.slice(0,13);
 const EXT=[
  ['dok','독음','한자어를 읽는 소리 쓰기',[24,22,32,32,33,35,35,35,32,45,45,45,50]],
  ['hun','훈음','한자의 훈(뜻)과 음(소리) 쓰기',[24,30,30,29,22,23,23,22,22,27,27,27,32]],
- ['ssg','한자쓰기','소리와 뜻을 보고 한자어 쓰기',[0,0,0,10,20,20,20,20,20,30,30,30,40]],
- ['ban','반의어','뜻이 반대·상대되는 한자 고르기',[0,2,2,2,3,3,3,3,3,10,10,10,10]],
- ['wan','완성형','성어의 빈칸 채우기',[0,2,2,2,3,4,4,5,5,10,10,10,15]],
- ['ddu','뜻풀이','한자어의 뜻 고르기',[0,2,2,2,2,3,3,3,3,5,5,5,10]],
- ['dong','동의어','뜻이 같거나 비슷한 한자 고르기',[0,0,0,0,2,3,3,3,3,5,5,5,10]],
- ['deum','동음이의어','소리는 같고 뜻이 다른 한자어 고르기',[0,0,0,0,2,3,3,3,3,5,5,5,10]],
- ['bu','부수','한자의 부수 고르기',[0,0,0,0,0,0,0,3,3,5,5,5,10]],
- ['yak','약자','획을 줄인 글자 고르기',[0,0,0,0,0,3,3,3,3,3,3,3,3]],
+ ['ssg','한자쓰기','훈음·독음을 보고 한자로 쓰기',[0,0,0,10,20,20,20,20,20,30,30,30,40]],
+ ['ban','반의어','뜻이 반대·상대되는 한자 쓰기',[0,2,2,2,3,3,3,3,3,10,10,10,10]],
+ ['wan','완성형','사자성어의 빈칸 채우기',[0,2,2,2,3,4,4,5,5,10,10,10,15]],
+ ['ddu','뜻풀이','한자어의 뜻 쓰기(스스로 채점)',[0,2,2,2,2,3,3,3,3,5,5,5,10]],
+ ['dong','동의어','뜻이 같거나 비슷한 한자 쓰기',[0,0,0,0,2,3,3,3,3,5,5,5,10]],
+ ['deum','동음이의어','소리는 같고 뜻이 다른 한자어 쓰기',[0,0,0,0,2,3,3,3,3,5,5,5,10]],
+ ['bu','부수','한자의 부수 쓰기',[0,0,0,0,0,0,0,3,3,5,5,5,10]],
+ ['yak','약자','획을 줄인 글자(약자) 쓰기',[0,0,0,0,0,3,3,3,3,3,3,3,3]],
  ['jang','장단음','첫소리를 길게 읽는 한자어 고르기',[0,0,0,0,0,0,0,0,3,5,5,5,10]],
- ['pil','필순','획을 쓰는 차례 고르기',[2,2,2,3,3,3,3,0,0,0,0,0,0]]];
-const EXR=new Set(['dok','hun']);// 지금 풀 수 있는 유형
+ ['pil','필순','진하게 표시한 획이 몇 번째인지 쓰기',[2,2,2,3,3,3,3,0,0,0,0,0,0]]];
+const EXR=new Set(['dok','hun','ssg','bu','ban','wan','ddu','deum','dong','yak','pil']);
+// 필순: 획순 자료가 중국 자료라 한국 필순과 다르다고 알려진 글자는 뺌
+const PILX=new Set([...'必火九力方馬長世出生母耳臣書事爭田由甲申里重車角飛無舞興王玉主上右左有布希成戰武感我戈萬女舟牛午年小止']);// 지금 풀 수 있는 유형
+const EXOFF=new Set(['jang']);// 장단음: 어문회 독자 기준 자료가 없어 다루지 않음(사용자 결정)
 const EXN=[50,60,70,80,90,100,100,100,100,150,150,150,200],EXM=[50,50,50,50,50,50,50,50,50,60,60,60,90];
 const exPass=i=>Math.ceil(EXN[i]*(i>=12?.8:.7));
 let EXV=null,EXD=null;
@@ -857,7 +908,7 @@ function vExam(m){
   // 유형별 학습
   m.append(el('h2',{class:'sec',text:'유형별 학습'}),el('p',{class:'lead',text:X.g+' 시험에 나오는 유형이에요. 하나를 골라 그 유형만 풀어 봐요.'}));
   const list=el('div',{class:'ws-menu'});
-  for(const[k,nm,d,cnt]of EXT){if(!cnt[gi])continue;const ok=EXR.has(k),h=X.h[X.g+'|'+k];
+  for(const[k,nm,d,cnt]of EXT){if(!cnt[gi]||EXOFF.has(k))continue;const ok=EXR.has(k),h=X.h[X.g+'|'+k];
     const st=h&&h[0]?'푼 문제 '+h[0]+' · 정답률 '+Math.round(h[1]/h[0]*100)+'%':d;
     list.append(el('button',{class:'ws-item ex-item'+(ok?'':' off'),onclick:()=>ok?exStart(k,X.g,10):toast(nm+' 유형은 준비 중이에요')},
       el('b',{text:cnt[gi]}),el('span',{},el('strong',{text:nm}),el('small',{text:st})),ok?el('em',{class:'go',text:'›'}):el('em',{text:'준비 중'})))}
@@ -871,22 +922,63 @@ function vExam(m){
       el('div',{},el('b',{text:EXM[gi]+'분'}),el('small',{text:'시험 시간'})),
       el('div',{},el('b',{text:exPass(gi)}),el('small',{text:'합격 ('+(gi>=12?'80':'70')+'%)'}))));
   const tb=el('div',{class:'ex-tbl'});
-  for(const[k,nm,,cnt]of EXT){if(!cnt[gi])continue;tb.append(el('span',{class:EXR.has(k)?'on':''},nm+' '+cnt[gi]))}
-  mc.append(tb,el('p',{class:'legend',style:'margin:10px 0 12px',text:'진하게 표시된 유형만 지금 풀 수 있어요('+ready+' / '+EXN[gi]+'문항). 모든 유형을 실제 비율대로 섞는 모의고사는 다음 단계에서 열려요.'}),
-    el('button',{class:'btn',disabled:'',text:'모의고사 준비 중'}));
+  for(const[k,nm,,cnt]of EXT){if(!cnt[gi])continue;tb.append(el('span',{class:EXR.has(k)?'on':EXOFF.has(k)?'off':''},nm+' '+cnt[gi]))}
+  const mins=Math.round(EXM[gi]*ready/EXN[gi]);
+  mc.append(tb,el('p',{class:'legend',style:'margin:10px 0 12px',text:ready<EXN[gi]?'진하게 표시된 유형으로 '+ready+'문항('+Math.round(ready/EXN[gi]*100)+'%)을 봐요. '+(EXT.some(z=>z[3][gi]&&EXOFF.has(z[0]))?'장단음은 어문회만의 기준이라 이 앱에서는 다루지 않아요. ':'')+'빠진 유형만큼 시간과 합격선은 같은 비율로 줄여요. 답은 시험이 끝난 뒤에 한꺼번에 알려 줘요.':'실제 시험과 같은 구성이에요. 답은 시험이 끝난 뒤에 한꺼번에 알려 줘요.'}),
+    el('button',{class:'btn pri',style:'width:100%',onclick:()=>exMock(X.g),text:'모의고사 시작 · '+ready+'문항 '+mins+'분'}));
+  const hist=(X.m||[]).filter(r=>r.g===X.g).slice(-3).reverse();
+  if(hist.length){const hl=el('div',{class:'ex-hist'},el('small',{text:'최근 결과'}));for(const r of hist){const p=r.s>=Math.ceil(r.n*(gi>=12?.8:.7));hl.append(el('div',{},el('span',{text:(DAY()-r.d?(DAY()-r.d)+'일 전':'오늘')}),el('b',{class:p?'ok':'',text:r.s+' / '+r.n+(p?' 합격':'')})))}mc.append(hl)}
   m.append(mc)}
 // 문제 만들기
 const SYL=c=>{const s=new Set();for(const t of[(HM[c]||[])[1],(HM[c]||[])[4]])if(t)for(const p of t.split(', ')){const y=p.trim().split(' ').pop();if(/^[가-힣]$/.test(y))s.add(y)}return[...s]};
 function dueum(a,b){const A=a.charCodeAt(0)-0xAC00,B=b.charCodeAt(0)-0xAC00;if(A<0||B<0)return false;
   if(A%588!==B%588)return false;const ia=A/588|0,ib=B/588|0,L=[2,5,11];return L.includes(ia)&&L.includes(ib)}// ㄴ·ㄹ·ㅇ 두음 차이
 function exPool(g){const gi=EXG.indexOf(g);return IDX.filter(r=>{const k=EXG.indexOf(r[3]);return k>-1&&k<=gi}).map(r=>r[0])}
-async function exStart(t,g,n){const gi=EXG.indexOf(g),items=[];
+async function exItems(t,g,n){const gi=EXG.indexOf(g),items=[];
   if(t==='hun'){const pool=exPool(g),cur=pool.filter(c=>gradeOf(c)===g),used=new Set();
     while(items.length<n&&used.size<pool.length){const src=cur.length&&Math.random()<.5?cur:pool,c=src[Math.random()*src.length|0];if(used.has(c))continue;used.add(c);items.push(c)}}
-  else if(t==='dok'){let D;try{D=await exData()}catch(e){toast('낱말 자료를 불러오지 못했어요');return}
+  else if(t==='dok'){let D;try{D=await exData()}catch(e){toast('낱말 자료를 불러오지 못했어요');return null}
     const pool=D.w.filter(x=>x[2]<=gi),cur=pool.filter(x=>x[2]===gi),used=new Set();
     while(items.length<n&&used.size<pool.length){const src=cur.length&&Math.random()<.5?cur:pool,x=src[Math.random()*src.length|0];if(used.has(x[0]))continue;used.add(x[0]);items.push(x)}}
+  else if(t==='pil'){let D;try{D=await exData()}catch(e){toast('자료를 불러오지 못했어요');return null}
+    const pool=shuffle(exPool(g).filter(c=>!PILX.has(c)&&D.c[c]&&String(D.c[c][1])==='1'));
+    for(const c of pool){if(items.length>=n)break;const d=await strokeData(c).catch(()=>null);if(!d||d.strokes.length<3)continue;items.push({c,k:1+Math.floor(Math.random()*d.strokes.length),n:d.strokes.length})}}
+  else if(t==='yak'){let D;try{D=await exData()}catch(e){toast('자료를 불러오지 못했어요');return null}
+    shuffle(D.yak.filter(p=>{const k=EXG.indexOf(gradeOf(p[0]));return k>-1&&k<=gi})).slice(0,n).forEach(p=>items.push({y:p}))}
+  else if(t==='ddu'||t==='deum'){let D;try{D=await exData()}catch(e){toast('자료를 불러오지 못했어요');return null}
+    const R={};for(const x of D.w)R[x[0]]=x;const inG=w=>R[w]&&R[w][2]<=gi;
+    if(t==='ddu')shuffle(Object.keys(D.df).filter(inG)).slice(0,n).forEach(w=>items.push({w:R[w]}));
+    else{const wl=EXW[gi],wr=w=>[...w].every(c=>EXG.indexOf(gradeOf(c))<=wl&&D.c[c]&&String(D.c[c][1])==='1'),by={};
+      for(const w of Object.keys(D.df).filter(inG))(by[R[w][1]]=by[R[w][1]]||[]).push(w);
+      const prs=[];for(const ws of Object.values(by))if(ws.length>1)for(const a of ws)for(const b of ws)if(a!==b&&wr(b))prs.push([a,b]);
+      const used=new Set();for(const[a,b]of shuffle(prs)){if(items.length>=n)break;if(used.has(b))continue;used.add(b);items.push({a,b,r:R[a][1]})}}}
+  else if(t==='ban'||t==='wan'||t==='dong'){let D;try{D=await exData()}catch(e){toast('자료를 불러오지 못했어요');return null}
+    const wl=EXW[gi],wr=c=>wl<0||(EXG.indexOf(gradeOf(c))<=wl&&D.c[c]&&String(D.c[c][1])==='1'),inG=c=>{const k=EXG.indexOf(gradeOf(c));return k>-1&&k<=gi};
+    if(t==='ban'||t==='dong'){const ps=shuffle(D[t].filter(p=>inG(p[0])&&inG(p[1])).map(p=>[...p]));
+      for(const p of ps){if(items.length>=n)break;const dirs=shuffle([0,1]).filter(i=>wr(p[1-i]));if(!dirs.length)continue;const i=dirs[0];items.push({p,show:p[i],ans:p[1-i],left:i===0})}}
+    else{const sg=shuffle(D.sg.filter(x=>x[3]<=gi).map(x=>[...x]));
+      for(const x of sg){if(items.length>=n)break;const pos=shuffle([0,1,2,3]).filter(i=>wr(x[0][i]));if(!pos.length)continue;items.push({sg:x,b:pos[0]})}}}
+  else if(t==='ssg'||t==='bu'){let D;try{D=await exData()}catch(e){toast('자료를 불러오지 못했어요');return null}
+    const wl=t==='ssg'?EXW[gi]:gi,cs=IDX.filter(r=>{const k=EXG.indexOf(r[3]);return k>-1&&k<=wl}).map(r=>r[0]).filter(c=>D.c[c]&&String(D.c[c][1])==='1');
+    if(t==='bu'){const pool=cs.filter(c=>D.c[c][0]&&nfc(D.c[c][0])!==nfc(c)&&(D.v[D.c[c][0]]||[]).length);shuffle(pool).slice(0,n).forEach(c=>items.push({c}))}
+    else{const ok=new Set(cs),Y=await yemun();let words=D.w.filter(x=>x[0].length===2&&[...x[0]].every(ch=>ok.has(ch)));if(gi<=8)words=words.filter(x=>Y[x[0]]);
+      const used=new Set();for(let tries=0;items.length<n&&tries<500;tries++){const useW=words.length&&Math.random()<.5;
+        if(useW){const x=words[Math.random()*words.length|0];if(used.has(x[0]))continue;used.add(x[0]);items.push({w:x})}
+        else{const c=cs[Math.random()*cs.length|0];if(!c||used.has(c))continue;used.add(c);items.push({c})}
+        }}
+    }
+  return items}
+async function exStart(t,g,n){const items=await exItems(t,g,n);if(!items)return;if(!items.length){toast('이 급수에서는 낼 문제가 없어요');return}
   Q={kind:'ex',t,g,list:items,i:0,ok:0};render();scrollTo(0,0)}
+async function exMock(g){const gi=EXG.indexOf(g),list=[];toast('문제를 만들고 있어요…');
+  for(const[k,,,cnt]of EXT){if(!cnt[gi]||!EXR.has(k))continue;const its=await exItems(k,g,cnt[gi]);if(!its)return;its.forEach(x=>list.push({t:k,x}))}
+  if(!list.length){toast('낼 문제가 없어요');return}
+  const sec=Math.round(EXM[gi]*60*list.length/EXN[gi]);Q={kind:'ex',mock:true,g,list,i:0,ok:0,rec:[],end:Date.now()+sec*1000,sec};exTick();render();scrollTo(0,0)}
+let EXTM=null;function exTick(){clearInterval(EXTM);EXTM=setInterval(()=>{if(!Q||!Q.mock){clearInterval(EXTM);return}const r=Math.max(0,Q.end-Date.now()),e=document.querySelector('.ex-timer');
+  if(e){e.textContent=String(r/6e4|0).padStart(2,'0')+':'+String((r/1e3|0)%60).padStart(2,'0');e.classList.toggle('low',r<6e4)}
+  if(!r&&Q.i<Q.list.length){clearInterval(EXTM);Q.timeout=true;Q.i=Q.list.length;toast('시험 시간이 끝났어요');render();scrollTo(0,0)}},500)}
+const exT=()=>Q.mock?Q.list[Q.i].t:Q.t,exIt=()=>Q.mock?Q.list[Q.i].x:Q.list[Q.i];
+
 async function exOpts(x,gi){const[w,r]=x,out=new Set();
   const add=s=>{if(out.size<3&&s&&s!==r&&s.length===r.length)out.add(s)};
   const alts=[];[...w].forEach((ch,i)=>{for(const y of SYL(ch))if(y!==r[i]&&!dueum(y,r[i]))alts.push(r.slice(0,i)+y+r.slice(i+1))});
@@ -906,23 +998,154 @@ function exNote(w,r){const out=[];[...w].forEach((ch,i)=>{const sy=SYL(ch),m0=sy
     if(sy.includes(y)&&!dueum(y,m0)){out.push(ch+'에는 ‘'+sy.join('’·‘')+'’ 등 여러 음이 있고, '+w+'에서는 ‘'+y+'’로 읽어요.');return}
     if(dueum(y,m0)){if(i===0)out.push(ch+'의 본음은 ‘'+m0+'’이지만 낱말 첫머리에서는 ‘'+y+'’로 적어요(두음법칙).');else if(/[렬률]/.test(m0)&&/[열율]/.test(y))out.push(ch+'의 본음은 ‘'+m0+'’이지만 모음이나 ㄴ 받침 뒤에서는 ‘'+y+'’로 적어요.');return}
     out.push(ch+'의 본음은 ‘'+m0+'’이지만 '+w+'에서는 ‘'+y+'’로 읽어요(속음 — 굳어진 소리대로 적어요).')});return out}
+// 쓰기 배정한자 범위(급수 → 쓸 수 있어야 하는 가장 높은 급수 번호). 1급 쓰기 2,005자는 목록을 구하지 못해 3급까지(1,817자)로 대신함
+const EXW=[-1,-1,-1,0,2,3,4,5,6,7,8,10,10];
+let YMP=null;const yemun=()=>YMP||(YMP=J('data/yemun.json').catch(()=>({})));
+function exSent(sn,word){const m=sn.match(/^(.*)\[([^\]]+)\](.*)$/);const d=el('div',{class:'ex-sent'});if(!m){d.textContent=sn;return d}d.append(m[1],el('u',{text:word||m[2]}),m[3]);return d}
+let YAKP=null;const yakData=()=>YAKP||(YAKP=J('data/yak.json').catch(()=>({})));
+let RADP=null;const radData=()=>RADP||(RADP=J('data/rad.json').catch(e=>{RADP=null;throw e}));
+const nfc=x=>(x||'').normalize('NFC');
+function exPad(W){const cs=getComputedStyle(document.documentElement),v=k=>cs.getPropertyValue(k).trim(),dpr=window.devicePixelRatio||1;
+  const cv=el('canvas',{class:'ex-pad'});cv.width=W*dpr;cv.height=W*dpr;cv.style.width=cv.style.height=W+'px';
+  const g=cv.getContext('2d');g.scale(dpr,dpr);g.lineCap='round';g.lineJoin='round';g.strokeStyle=v('--ink');g.fillStyle=v('--ink');g.lineWidth=Math.max(5,W/22);
+  const P={el:cv,st:[],lock:false,onTouch:null};let dr=false,lx=0,ly=0;const pos=ev=>{const r=cv.getBoundingClientRect();return[ev.clientX-r.left,ev.clientY-r.top]};
+  cv.addEventListener('pointerdown',ev=>{if(P.lock)return;dr=true;cv.setPointerCapture(ev.pointerId);[lx,ly]=pos(ev);P.st.push([[lx,ly]]);g.beginPath();g.arc(lx,ly,g.lineWidth/2,0,7);g.fill();P.onTouch&&P.onTouch(P)});
+  cv.addEventListener('pointermove',ev=>{if(!dr)return;const[x,y]=pos(ev);g.beginPath();g.moveTo(lx,ly);g.lineTo(x,y);g.stroke();lx=x;ly=y;P.st[P.st.length-1].push([x,y])});
+  const end=()=>{dr=false};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  P.redraw=()=>{g.clearRect(0,0,W,W);for(const s of P.st){g.beginPath();s.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(s.length===1){g.arc(s[0][0],s[0][1],g.lineWidth/2,0,7);g.fill()}else g.stroke()}};
+  P.clear=()=>{P.st=[];P.redraw()};P.undo=()=>{P.st.pop();P.redraw()};return P}
+const exGood=(st,d)=>{if(!d||!st.length)return false;const r=wScore(st,d);return r.miss<=0&&r.extra<=1&&r.mean<=WP&&r.worst<=WR0};
+async function exWriteQ(m,card,it){// it: {ask, ans:[글자…], hint, cands:[[글자후보…]…]}
+  const X=exS(),kb=!!X.kb,n=it.ans.length;
+  card.append(...[el('div',{class:'q-ask ex-ask',text:it.ask}),it.sent||null,it.big?el('div',{class:'q-big'+(/[가-힣]/.test(it.big)?' ex-hb':it.big.length>1?' ex-word':''),text:it.big}):null,it.hint?el('div',{class:'ex-hint',text:it.hint}):null].filter(Boolean));
+  const fb=el('div',{class:'fb'});let done=false,pads=[],act=0,inp=null;
+  const W=Math.min(n>1?Math.floor(((card.clientWidth||340)-40-12*(n-1))/n):220,n>1?170:220);
+  const area=el('div',{class:'ex-pads'});
+  if(kb){inp=el('input',{class:'ex-in',type:'text',autocomplete:'off',spellcheck:'false','aria-label':'한자 입력',placeholder:'한자로 입력 (한자 키)'});area.append(inp)}
+  else for(let i=0;i<n;i++){const P=exPad(W);P.onTouch=p=>{act=pads.indexOf(p);pads.forEach((q,k)=>q.el.classList.toggle('act',k===act))};pads.push(P);area.append(el('div',{class:'ex-slot'},P.el,el('small',{text:n>1?(i+1)+'번째 글자':''})))}
+  if(pads[0])pads[0].el.classList.add('act');
+  const bUndo=el('button',{type:'button',class:'btn',text:'한 획 지우기',onclick:()=>{if(!done&&pads[act])pads[act].undo()}}),
+    bClr=el('button',{type:'button',class:'btn',text:'모두 지우기',onclick:()=>{if(!done)pads.forEach(p=>p.clear())}}),
+    bKb=el('button',{type:'button',class:'btn',text:kb?'손으로 쓰기':'키보드로 쓰기',onclick:()=>{X.kb=!kb;save();render()}}),
+    bSkip=el('button',{type:'button',class:'btn',text:'모르겠어요'}),
+    bGo=el('button',{type:'button',class:'btn pri ex-go',text:Q.mock?(Q.i+1<Q.list.length?'다음 문제':'답안 내기'):'답 내기'});
+  card.append(area,el('div',{class:'ex-tools'},el('div',{class:'l'},bKb),kb?null:el('div',{class:'r'},bUndo,bClr)),el('div',{class:'ex-go-row'},bSkip,bGo),fb);
+  const grade=async skip=>{if(done){Q.i++;render();scrollTo(0,0);return}
+    let res;
+    if(skip)res=it.ans.map(()=>false);
+    else if(kb){const v=nfc(inp.value.replace(/\s/g,''));if(!v){inp.focus();return}res=it.ans.map((a,i)=>it.cands[i].map(nfc).includes([...v][i]));if([...v].length!==n)res=res.map(()=>false)}
+    else{if(pads.some(p=>!p.st.length)){fb.replaceChildren(el('div',{class:'legend',text:n>1?'모든 칸에 글자를 써 주세요.':'칸에 글자를 써 주세요.'}));return}
+      if(it.self&&!Q.mock&&!it._judged){pads.forEach(p=>p.lock=true);bSkip.hidden=true;bGo.hidden=true;
+        const sol=el('div',{class:'ex-sol'});it.ans.forEach(a=>sol.append(el('span',{},a)));const yes=el('button',{class:'btn pri',text:'맞게 썼어요'}),no=el('button',{class:'btn',text:'틀렸어요'});
+        fb.replaceChildren(el('div',{class:'ex-model'},el('small',{text:'정답'}),sol),el('p',{class:'legend',text:'이 약자는 손글씨 자동 채점 자료가 없어서, 정답과 견주어 스스로 채점해요.'}),el('div',{class:'ex-go-row'},no,yes));
+        yes.onclick=()=>{it._judged=1;bGo.hidden=false;grade(false)};no.onclick=()=>{it._judged=-1;bGo.hidden=false;grade(false)};return}
+      res=[];if(it.self&&!Q.mock){for(let i=0;i<n;i++)res.push(it._judged===1)}else for(let i=0;i<n;i++){let ok=false;for(const cd of it.cands[i]){const d=await it.data(cd).catch(()=>null);if(exGood(pads[i].st,d)){ok=true;break}}res.push(ok)}}
+    done=true;pads.forEach(p=>p.lock=true);if(inp)inp.readOnly=true;
+    const r=res.every(Boolean);if(r)Q.ok++;const tt=exT(),k=Q.g+'|'+tt,h=X.h[k]||[0,0];h[0]++;if(r)h[1]++;X.h[k]=h;save();
+    if(Q.mock){let img=null;if(pads.length&&!skip){try{const c2=document.createElement('canvas'),S2=72;c2.width=S2*pads.length;c2.height=S2;const g2=c2.getContext('2d');pads.forEach((p,i)=>g2.drawImage(p.el,i*S2,0,S2,S2));img=c2.toDataURL('image/png')}catch(_){}}
+      Q.rec.push({t:tt,ok:r,q:it.qt||'',a:it.ans.join(''),u:skip?'(모름)':kb?(inp.value||''):'',img,ch:[...new Set(it.ans.filter(a=>HM[a]))],ov:!kb&&!skip,selfw:!!it.self,k});Q.i++;render();scrollTo(0,0);return}
+    pads.forEach((p,i)=>p.el.classList.add(res[i]?'right':'wrong'));if(inp)inp.classList.add(r?'right':'wrong');
+    const sol=el('div',{class:'ex-sol'});it.ans.forEach((a,i)=>sol.append(el('span',{class:res[i]?'ok':'no'},a)));
+    fb.replaceChildren(el('div',{class:'ex-res',text:r?'맞았어요.':(skip?'정답은 이렇게 써요.':'틀렸어요. 정답은 이렇게 써요.')}),sol);
+    if(it.after)it.after(fb,r);
+    if(!r&&!kb&&!skip){const ov=el('button',{type:'button',class:'ex-ov',text:'바르게 썼는데 인식이 안 됐어요'});
+      ov.addEventListener('click',()=>{h[1]++;Q.ok++;save();pads.forEach(p=>{p.el.classList.remove('wrong');p.el.classList.add('right')});ov.replaceWith(el('span',{class:'legend',text:'맞은 것으로 고쳤어요'}));m.querySelector('.q-prog span:last-child').textContent='맞힘 '+Q.ok});
+      fb.append(el('p',{class:'legend',style:'margin:8px 0 2px',text:'손글씨 인식은 정자를 기준으로 해요. 정답과 견주어 보고 바르게 쓴 경우에만 눌러 주세요.'}),ov)}
+    const chs=[...new Set(it.ans.filter(a=>HM[a]))];if(chs.length){const cw=el('div',{class:'ex-chs'});for(const ch of chs)cw.append(el('button',{type:'button',class:'ex-ch',onclick:()=>openChar(ch,chs)},el('b',{text:ch}),el('small',{text:firstHun(ch)})));fb.append(el('div',{class:'legend',style:'margin:10px 0 4px',text:'글자를 누르면 자형해석을 볼 수 있어요'}),cw)}
+    bGo.textContent=Q.i+1<Q.list.length?'다음':'결과 보기';bSkip.hidden=true;bGo.focus({preventScroll:true})};
+  bGo.addEventListener('click',()=>grade(false));bSkip.addEventListener('click',()=>grade(true));
+  if(inp){inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();grade(false)}});setTimeout(()=>inp.focus(),50)}}
+function exChoiceQ(m,card,it){const X=exS();
+  card.append(...[el('div',{class:'q-ask ex-ask',text:it.ask}),it.big?el('div',{class:'q-big ex-word',text:it.big}):null,it.hint?el('div',{class:'ex-hint',text:it.hint}):null].filter(Boolean));
+  const ow=el('div',{class:'opts'}),fb=el('div',{class:'fb'});card.append(ow,fb);let done=false;
+  it.opts.forEach((x,k)=>{const b=el('button',{class:'opt'},el('span',{class:'k',text:x}),el('small',{text:firstHun(x)}));
+    b.addEventListener('click',()=>{if(done)return;done=true;const r=x===it.ans,tt=exT(),kk=Q.g+'|'+tt,h=X.h[kk]||[0,0];h[0]++;if(r){h[1]++;Q.ok++}X.h[kk]=h;save();
+      if(Q.mock){Q.rec.push({t:tt,ok:r,q:it.qt||'',a:it.ans,u:x,ch:[it.ans].filter(a=>HM[a]),k:kk});Q.i++;render();scrollTo(0,0);return}
+      ow.children[it.opts.indexOf(it.ans)].classList.add('right');if(!r)b.classList.add('wrong');
+      fb.replaceChildren(el('div',{class:'ex-res',text:r?'맞았어요.':'틀렸어요. 정답은 '+it.ans+' ('+firstHun(it.ans)+')'}));if(it.after)it.after(fb,r);
+      const chs=[...new Set(it.ch||[it.ans])].filter(a=>HM[a]),cw=el('div',{class:'ex-chs'});for(const ch of chs)cw.append(el('button',{type:'button',class:'ex-ch',onclick:()=>openChar(ch,chs)},el('b',{text:ch}),el('small',{text:firstHun(ch)})));
+      fb.append(el('div',{class:'legend',style:'margin:10px 0 4px',text:'글자를 누르면 자형해석을 볼 수 있어요'}),cw,el('button',{class:'btn pri',style:'margin-top:12px;width:100%',onclick:()=>{Q.i++;render();scrollTo(0,0)},text:Q.i+1<Q.list.length?'다음':'결과 보기'}))});
+    ow.append(b)})}
 async function exQ(m){
   if(Q.i>=Q.list.length)return exFinish(m);
-  const X=exS(),T=EXT.find(z=>z[0]===Q.t),it=Q.list[Q.i],isH=Q.t==='hun';
-  m.append(el('div',{class:'q-prog'},el('span',{text:Q.g+' '+T[1]+' '+(Q.i+1)+' / '+Q.list.length}),el('span',{text:'맞힘 '+Q.ok})));
+  const X=exS(),t=exT(),T=EXT.find(z=>z[0]===t),it=exIt(),isH=t==='hun';
+  if(Q.mock)m.append(el('div',{class:'q-prog'},el('span',{text:Q.g+' 모의고사 '+(Q.i+1)+' / '+Q.list.length+' · '+T[1]}),el('span',{class:'ex-timer',text:(()=>{const r=Math.max(0,Q.end-Date.now());return String(r/6e4|0).padStart(2,'0')+':'+String((r/1e3|0)%60).padStart(2,'0')})()})));
+  else m.append(el('div',{class:'q-prog'},el('span',{text:Q.g+' '+T[1]+' '+(Q.i+1)+' / '+Q.list.length}),el('span',{text:'맞힘 '+Q.ok})));
   const card=el('div',{class:'rv-card'});m.append(card);
+  if(t==='pil'){const{c,k,n}=it,d=await strokeData(c),kk=Q.g+'|'+t;
+    const mk=(hi,anim)=>{const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 1024 1024');sv.setAttribute('class','ex-pil');const g=document.createElementNS(NS,'g');g.setAttribute('transform','translate(0,900) scale(1,-1)');
+      d.strokes.forEach((ps,i)=>{const pa=document.createElementNS(NS,'path');pa.setAttribute('d',ps);pa.setAttribute('class',i+1===hi?'hi':'');g.append(pa)});sv.append(g);return sv};
+    card.append(el('div',{class:'q-ask',text:'다음 漢字에서 진하게(붉게) 표시한 획은 몇 번째로 쓰는지 쓰세요.'}),el('div',{class:'ex-pilw'},mk(k)),el('div',{class:'ex-hint',text:firstHun(c)+' · 총 '+n+'획'}));
+    const inp=el('input',{class:'ex-in',type:'number',inputmode:'numeric',min:'1',max:String(n),'aria-label':'몇 번째 획',placeholder:'번호'}),go=el('button',{class:'btn pri',type:'submit',text:Q.mock?(Q.i+1<Q.list.length?'다음 문제':'답안 내기'):'답 쓰기'}),fm=el('form',{class:'ex-form'},inp,el('span',{class:'ex-unit',text:'번째'}),go),fb=el('div',{class:'fb'});
+    card.append(fm,fb);let done=false;
+    fm.addEventListener('submit',ev=>{ev.preventDefault();if(done){Q.i++;render();scrollTo(0,0);return}const v=parseInt(inp.value,10);if(!v){inp.focus();return}done=true;inp.readOnly=true;
+      const r=v===k,h=X.h[kk]||[0,0];h[0]++;if(r){h[1]++;Q.ok++}X.h[kk]=h;save();
+      if(Q.mock){Q.rec.push({t,ok:r,q:c+' 진한 획의 차례',a:k+'번째',u:v+'번째',ch:[c],k:kk});Q.i++;render();scrollTo(0,0);return}
+      inp.classList.add(r?'right':'wrong');go.textContent=Q.i+1<Q.list.length?'다음':'결과 보기';
+      const box=el('div',{class:'ex-pilans'});fb.replaceChildren(el('div',{class:'ex-res',text:r?'맞았어요. '+k+'번째 획이에요.':'틀렸어요. 정답은 '+k+'번째예요.'}),box,
+        el('p',{class:'legend',text:'획순 자료는 중국·대만 자료(Make Me a Hanzi)를 바탕으로 해요. 한국 필순과 다르다고 알려진 글자는 문제에서 뺐어요.'}));
+      strokeWriter(c,box).then(x=>{if(x)x.w.animateCharacter()}).catch(()=>{});
+      const pe=m.querySelector('.q-prog span:last-child');if(pe)pe.textContent='맞힘 '+Q.ok;go.focus()});
+    setTimeout(()=>inp.focus(),50);return}
+  if(t==='yak'){const[a,b]=it.y,Y=await yakData();
+    return exWriteQ(m,card,{ask:'다음 漢字의 略字(획을 줄인 글자)를 쓰세요.',big:a,hint:firstHun(a),qt:a+' '+firstHun(a)+'의 약자',ans:[b],cands:[[b]],data:async f=>Y[f]||null,self:!Y[b],
+      after:fb=>fb.append(el('p',{class:'ex-note',text:a+'의 약자는 '+b+' · '+firstHun(a)}))})}
+  if(t==='deum'){const D=await exData(),{a,b,r}=it,big=a+' ‐ (　)',mean=D.df[b];
+    return exWriteQ(m,card,{ask:'다음 漢字語와 音은 같으나 뜻이 다른 漢字語를 쓰세요. (제시된 뜻에 맞게)',big,hint:'뜻: '+mean,qt:a+'['+r+'] → '+mean,ans:[...b],cands:[...b].map(c=>[c]),data:c=>strokeData(c),
+      after:fb=>fb.append(el('p',{class:'ex-note',text:a+'['+r+'] '+D.df[a]+' / '+b+'['+r+'] '+mean}))})}
+  if(t==='ddu'){const D=await exData(),[w,r]=it.w,mean=D.df[w],kk=Q.g+'|'+t;
+    card.append(el('div',{class:'q-ask',text:'다음 漢字語의 뜻을 쓰세요.'}),el('div',{class:'q-big ex-word',text:w}));
+    const ta=el('textarea',{class:'ex-ta',rows:'2',lang:'ko','aria-label':'뜻',placeholder:'뜻을 간단히 써 보세요'}),go=el('button',{class:'btn pri',type:'button',text:Q.mock?(Q.i+1<Q.list.length?'다음 문제':'답안 내기'):'답 쓰기'}),fb=el('div',{class:'fb'});
+    card.append(ta,el('div',{style:'margin-top:8px'},go),el('p',{class:'legend',style:'margin:6px 0 0',text:'뜻풀이는 정답이 하나로 정해지지 않아서, 모범 답안과 견주어 스스로 채점해요.'}),fb);
+    let done=false;const rec=ok=>{const h=X.h[kk]||[0,0];h[0]++;if(ok){h[1]++;Q.ok++}X.h[kk]=h;save()};
+    go.addEventListener('click',()=>{if(done){Q.i++;render();scrollTo(0,0);return}const v=ta.value.trim();if(!v){ta.focus();return}done=true;ta.readOnly=true;
+      if(Q.mock){rec(false);Q.rec.push({t,ok:false,q:w+' ['+r+']',a:mean,u:v,ch:[...w],ov:true,self:true,k:kk});Q.i++;render();scrollTo(0,0);return}
+      go.hidden=true;const yes=el('button',{class:'btn pri',text:'맞았어요'}),no=el('button',{class:'btn',text:'틀렸어요'});
+      const after=ok=>{rec(ok);const pe=m.querySelector('.q-prog span:last-child');if(pe)pe.textContent='맞힘 '+Q.ok;ta.classList.add(ok?'right':'wrong');fb.replaceChildren(el('div',{class:'ex-res',text:ok?'맞은 것으로 셌어요.':'틀린 것으로 셌어요.'}),el('p',{class:'ex-note',text:w+' ['+r+'] · '+mean}));
+        const chs=[...w].filter(c=>HM[c]),cw=el('div',{class:'ex-chs'});for(const ch of chs)cw.append(el('button',{type:'button',class:'ex-ch',onclick:()=>openChar(ch,chs)},el('b',{text:ch}),el('small',{text:firstHun(ch)})));
+        fb.append(cw,el('button',{class:'btn pri',style:'margin-top:12px;width:100%',onclick:()=>{Q.i++;render();scrollTo(0,0)},text:Q.i+1<Q.list.length?'다음':'결과 보기'}))};
+      yes.onclick=()=>after(true);no.onclick=()=>after(false);
+      fb.replaceChildren(el('div',{class:'ex-model'},el('small',{text:'모범 답안'}),el('b',{text:mean})),el('p',{class:'legend',text:'내 답이 같은 뜻이면 ‘맞았어요’를 눌러요.'}),el('div',{class:'ex-go-row'},no,yes))});
+    setTimeout(()=>ta.focus(),50);return}
+  if(t==='ban'||t==='wan'||t==='dong'){const D=await exData(),gi=EXG.indexOf(Q.g),choice=EXW[gi]<0,sd=c=>strokeData(c);
+    const others=(ans,ok)=>{const pool=shuffle(exPool(Q.g).filter(c=>c!==ans&&ok(c)));return shuffle([ans,...pool.slice(0,3)])};
+    if(t==='dong'){const{show,ans,left,p}=it,alts=[...new Set(D.dong.filter(q=>q.includes(show)).map(q=>q[0]===show?q[1]:q[0]))],big=left?show+' ‐ (　)':'(　) ‐ '+show;
+      const after=fb=>fb.append(el('p',{class:'ex-note',text:p.join('')+' · '+[show,ans].map(c=>c+' '+firstHun(c)).join(', ')+(alts.length>1?' · '+show+jo(show,'과','와')+' 뜻이 비슷한 글자: '+alts.join(' ')+' (모두 정답)':'')}));
+      if(choice)return exChoiceQ(m,card,{ask:'다음 漢字와 뜻이 같거나 비슷한 漢字를 고르세요.',big,hint:firstHun(show),opts:others(ans,c=>!alts.includes(c)),ans,qt:big,ch:[show,ans],after});
+      return exWriteQ(m,card,{ask:'다음 漢字와 뜻이 같거나 비슷한 漢字를 써서 낱말을 완성하세요.',big,qt:big,ans:[ans],cands:[alts],data:sd,after})}
+    if(t==='ban'){const{show,ans,left}=it,alts=[...new Set(D.ban.filter(p=>p.includes(show)).map(p=>p[0]===show?p[1]:p[0]))],big=left?show+' ↔ (　)':'(　) ↔ '+show;
+      const after=fb=>fb.append(el('p',{class:'ex-note',text:(left?show+' ↔ '+ans:ans+' ↔ '+show)+' · '+[show,ans].map(c=>c+' '+firstHun(c)).join(', ')+(alts.length>1?' · '+show+'의 상대자: '+alts.join(' ')+' (모두 정답)':'')}));
+      if(choice)return exChoiceQ(m,card,{ask:'다음 漢字와 뜻이 반대 또는 상대되는 漢字를 고르세요.',big,hint:firstHun(show),opts:others(ans,c=>!alts.includes(c)),ans,qt:big,ch:[show,ans],after});
+      return exWriteQ(m,card,{ask:'다음 漢字와 뜻이 반대 또는 상대되는 漢字를 쓰세요.',big,qt:big,ans:[ans],cands:[alts],data:sd,after})}
+    const[w,r,mean]=it.sg,b=it.b,ans=w[b],big=[...w].map((c,i)=>i===b?'(　)':c).join('');
+    const after=fb=>fb.append(el('p',{class:'ex-note',text:w+' ['+r+'] · '+mean}));
+    if(choice)return exChoiceQ(m,card,{ask:'(　)에 들어갈 漢字를 골라 四字成語를 완성하세요.',big,hint:mean,opts:others(ans,c=>true),ans,qt:big+' · '+mean,ch:[...w],after});
+    return exWriteQ(m,card,{ask:'(　)에 들어갈 漢字를 써서 四字成語를 완성하세요.',big,hint:mean,qt:big+' · '+mean,ans:[ans],cands:[[ans]],data:sd,after})}
+  if(t==='ssg'){const sd=c=>strokeData(c);
+    if(it.w){const[w,r]=it.w,Y=await yemun(),sn=Y[w];
+      if(sn){return exWriteQ(m,card,{ask:'밑줄 친 漢字語를 漢字로 쓰세요.',sent:exSent(sn),qt:sn.replace(/\[|\]/g,'')+' ('+r+')',ans:[...w],cands:[...w].map(ch=>[ch]),data:sd,
+        after:fb=>fb.append(el('p',{class:'ex-note',text:w+' ['+r+'] · '+[...w].map(ch=>ch+' '+firstHun(ch)).join(', ')}))})}
+      return exWriteQ(m,card,{ask:'다음 漢字語를 漢字로 쓰세요.',big:r,qt:r,hint:[...w].map(ch=>firstHun(ch)).join(' + '),ans:[...w],cands:[...w].map(ch=>[ch]),data:sd,
+      after:fb=>fb.append(el('p',{class:'ex-note',text:w+' ['+r+']'}))})}
+    return exWriteQ(m,card,{ask:'다음 訓과 音에 맞는 漢字를 쓰세요.',big:firstHun(it.c),qt:firstHun(it.c),ans:[it.c],cands:[[it.c]],data:sd})}
+  if(t==='bu'){const D=await exData(),R=await radData().catch(()=>({})),rk=D.c[it.c][0],vs=D.v[rk]||[rk];
+    return exWriteQ(m,card,{ask:'다음 漢字의 部首를 쓰세요.',big:it.c,qt:it.c+'의 부수',ans:[nfc(rk)],cands:[vs.length?vs:[rk]],data:async f=>R[f]||null,
+      after:fb=>fb.append(el('p',{class:'ex-note',text:it.c+'의 부수는 '+nfc(rk)+(vs.length>1?' (변형: '+vs.slice(1).join(' ')+')':'')+(HM[nfc(rk)]?' · '+firstHun(nfc(rk)):'')}))})}
   if(isH)card.append(el('div',{class:'q-big',text:it}),el('div',{class:'q-ask',text:'다음 漢字의 訓과 音을 쓰세요.'}));
-  else card.append(el('div',{class:'q-big ex-word',text:it[0]}),el('div',{class:'q-ask',text:'다음 漢字語의 讀音을 쓰세요.'}));
+  else{const sn=(await yemun())[it[0]];
+    if(sn)card.append(el('div',{class:'q-ask',text:'밑줄 친 漢字語의 讀音을 쓰세요.'}),exSent(sn,it[0]));
+    else card.append(el('div',{class:'q-big ex-word',text:it[0]}),el('div',{class:'q-ask',text:'다음 漢字語의 讀音을 쓰세요.'}))}
   const inp=el('input',{class:'ex-in',type:'text',lang:'ko',autocomplete:'off',autocapitalize:'off',spellcheck:'false',enterkeyhint:'done','aria-label':isH?'훈과 음':'독음',placeholder:isH?'예: 배울 학':'예: 학교'});
-  const go=el('button',{class:'btn pri',type:'submit',text:'답 쓰기'});
+  const go=el('button',{class:'btn pri',type:'submit',text:Q.mock?(Q.i+1<Q.list.length?'다음 문제':'답안 내기'):'답 쓰기'});
   const fm=el('form',{class:'ex-form'},inp,go),fb=el('div',{class:'fb'});card.append(fm,el('p',{class:'legend',style:'margin:6px 0 0',text:isH?'훈(뜻)과 음(소리)을 함께 써요. 띄어쓰기는 상관없어요.':'한글로 써요. 맞춤법(두음법칙·속음)대로 써야 맞아요.'}),fb);
   let done=false;
   const next=()=>{Q.i++;render();scrollTo(0,0)};
   fm.addEventListener('submit',ev=>{ev.preventDefault();if(done)return next();const v=inp.value.trim();if(!v){inp.focus();return}
     done=true;inp.readOnly=true;go.textContent=Q.i+1<Q.list.length?'다음':'결과 보기';
     const r=isH?exHunOK(it,v):(exN(v)===it[1]||!!(it[3]&&it[3].split('|').includes(exN(v))));inp.classList.add(r?'right':'wrong');
-    const k=Q.g+'|'+Q.t,h=X.h[k]||[0,0];h[0]++;if(r){h[1]++;Q.ok++}X.h[k]=h;save();
+    const k=Q.g+'|'+t,h=X.h[k]||[0,0];h[0]++;if(r){h[1]++;Q.ok++}X.h[k]=h;save();
     const chs=isH?[it]:[...it[0]],cw=el('div',{class:'ex-chs'});
+    if(Q.mock){Q.rec.push({t,ok:r,q:isH?it:it[0],a:isH?hunOf(it)+(MODH[it]?' · 요즘 말로 '+MODH[it]:''):it[1],u:v,ch:chs,ov:isH,k});return next()}
     for(const ch of chs)cw.append(el('button',{type:'button',class:'ex-ch',onclick:()=>openChar(ch,chs)},el('b',{text:ch}),el('small',{text:firstHun(ch)})));
     const ansT=isH?it+' ('+hunOf(it)+(MODH[it]?' · 요즘 말로 '+MODH[it]:'')+')':it[0]+' ['+it[1]+(it[3]?' 또는 '+it[3].split('|').join(', '):'')+']';
     fb.replaceChildren(el('div',{class:'ex-res',text:r?'맞았어요. '+ansT:'틀렸어요. 정답은 '+ansT}));
@@ -933,7 +1156,7 @@ async function exQ(m){
     fb.append(el('div',{class:'legend',style:'margin:10px 0 4px',text:'글자를 누르면 자형해석을 볼 수 있어요'}),cw);
     go.focus()});
   setTimeout(()=>inp.focus(),50)}
-function exFinish(m){const T=EXT.find(z=>z[0]===Q.t),r=Q.ok/Q.list.length,gi=EXG.indexOf(Q.g),pass=gi>=12?.8:.7;
+function exFinish(m){if(Q.mock)return exMockEnd(m);const T=EXT.find(z=>z[0]===Q.t),r=Q.ok/Q.list.length,gi=EXG.indexOf(Q.g),pass=gi>=12?.8:.7;
   const card=el('div',{class:'rv-card oracle'});
   card.append(el('h2',{class:'sec',text:Q.g+' '+T[1]+' · '+Q.ok+' / '+Q.list.length}),
     el('p',{text:r>=pass?'합격선('+Math.round(pass*100)+'%)을 넘었어요. 이 유형은 잘 익히고 있어요.':'합격선은 '+Math.round(pass*100)+'%예요. 틀린 글자는 자형해석을 다시 보고 한 번 더 풀어 봐요.'}),
@@ -942,6 +1165,34 @@ function exFinish(m){const T=EXT.find(z=>z[0]===Q.t),r=Q.ok/Q.list.length,gi=EXG
       el('button',{class:'btn',onclick:()=>{const t=Q.t,g=Q.g;Q=null;exStart(t,g,10)},text:'10문제 더'}),
       el('button',{class:'btn pri',onclick:()=>{Q=null;EXV='home';render();scrollTo(0,0)},text:'급수 시험으로'})));
   m.append(card)}
+
+function exMockEnd(m){clearInterval(EXTM);const X=exS(),gi=EXG.indexOf(Q.g),n=Q.list.length,pr=gi>=12?.8:.7,need=Math.ceil(n*pr);
+  if(!Q.saved){Q.saved=true;X.m=X.m||[];X.m.push({g:Q.g,d:DAY(),s:Q.ok,n,u:Math.round((Q.sec-Math.max(0,(Q.end-Date.now())/1e3))/60)});if(X.m.length>30)X.m.shift();save()}
+  const last=X.m[X.m.length-1],card=el('div',{class:'rv-card ex-mres'});
+  const head=el('div',{});const draw=()=>{const pass=Q.ok>=need;head.replaceChildren(el('div',{class:'ex-seal'+(pass?' ok':''),text:pass?'合格':'不合格'}),
+    el('h2',{class:'sec',text:Q.g+' 모의고사 · '+Q.ok+' / '+n}),
+    el('p',{text:(pass?'합격선('+need+'문항)을 넘었어요.':'합격선은 '+need+'문항('+Math.round(pr*100)+'%)이에요. '+(need-Q.ok)+'문항 더 맞혀야 해요.')+(Q.timeout?' 시간이 끝나 남은 문제는 틀린 것으로 셌어요.':'')}));last.s=Q.ok;save()};draw();
+  card.append(head);
+  const by={};for(const r of Q.rec){(by[r.t]=by[r.t]||[0,0])[0]++;if(r.ok)by[r.t][1]++}
+  const tb=el('div',{class:'ex-brk'}),brk=()=>{tb.replaceChildren();for(const[k,nm]of EXT){const tot=Q.list.filter(x=>x.t===k).length;if(!tot)continue;const b=by[k]||[0,0];tb.append(el('div',{},el('span',{text:nm}),el('b',{text:b[1]+' / '+tot})))}};brk();
+  const miss=EXT.filter(z=>z[3][gi]&&!EXR.has(z[0]));
+  card.append(tb,miss.length?el('p',{class:'legend',style:'margin:8px 0 0',text:miss.map(z=>z[1]+' '+z[3][gi]).join(', ')+'문항은 빼고 '+n+'문항으로 봤어요. 합격선은 같은 비율로 계산했어요.'}):null);
+  m.append(card);
+  const wr=Q.rec.filter(r=>!r.ok),nself=wr.filter(r=>r.self||(r.selfw&&r.img)).length;
+  if(nself)card.append(el('p',{class:'legend',style:'margin:8px 0 0;color:var(--cin)',text:'뜻풀이·약자 '+nself+'문항은 아직 채점 전이에요. 아래에서 정답과 견주어 맞은 것은 ‘맞음’을 눌러 주세요.'}));
+  if(wr.length){m.append(el('h2',{class:'sec',style:'margin-top:18px',text:'틀린 문제 '+wr.length}));
+    const L=el('div',{class:'ex-wl'});
+    for(const r of wr){const T=EXT.find(z=>z[0]===r.t),row=el('div',{class:'ex-wi'});
+      row.append(el('div',{class:'ex-wq'},el('small',{text:T[1]}),el('span',{text:r.q})),
+        el('div',{class:'ex-wa'},el('span',{class:'lab',text:r.self?'모범':'정답'}),el('b',{class:r.self?'sm':'',text:r.a})),
+        r.img?el('div',{class:'ex-wa'},el('span',{class:'lab',text:'내 답'}),el('img',{src:r.img,alt:'내가 쓴 글자',class:'ex-wimg'})):el('div',{class:'ex-wa'},el('span',{class:'lab',text:'내 답'}),el('span',{class:'mine',text:r.u||'(빈칸)'})));
+      const cw=el('div',{class:'ex-chs left'});for(const ch of r.ch||[])cw.append(el('button',{type:'button',class:'ex-ch',onclick:()=>openChar(ch,r.ch)},el('b',{text:ch}),el('small',{text:firstHun(ch)})));row.append(cw);
+      if(r.ov){const ov=el('button',{type:'button',class:'ex-ov',text:r.self?'모범 답안과 같은 뜻이에요(맞음)':r.selfw?'정답과 같게 썼어요(맞음)':r.img?'바르게 썼는데 인식이 안 됐어요':'내 답도 맞는 훈이에요'});
+        ov.addEventListener('click',()=>{r.ok=true;Q.ok++;const h=X.h[r.k];if(h)h[1]++;by[r.t]=by[r.t]||[0,0];by[r.t][1]++;draw();row.classList.add('fixed');ov.replaceWith(el('span',{class:'legend',text:'맞은 것으로 고쳤어요'}));
+          brk();});row.append(ov)}
+      L.append(row)}
+    m.append(L)}
+  m.append(el('div',{class:'ex-go-row',style:'margin-top:16px'},el('button',{class:'btn',onclick:()=>{const g=Q.g;Q=null;exMock(g)},text:'다시 보기'}),el('button',{class:'btn pri',onclick:()=>{Q=null;EXV='home';render();scrollTo(0,0)},text:'급수 시험으로'})))}
 
 /* ---------- 공방 ---------- */
 const TIERS=[['동네 골기 공방',0],['지방 공인 공방',10],['제후국 전담 공방',25],['중앙 귀족 공방',50],['왕실 최고 공방',70]];
@@ -1387,7 +1638,7 @@ function guide(){
       el('li',{text:'낱말 — ‘이 글자가 들어간 낱말’의 다른 한자(점선 밑줄)를 누르면 그 글자로 넘어가요.'}),
       el('li',{text:'나만의 메모 — 글자마다 외우는 방법이나 떠오르는 것을 적어 둘 수 있어요. 자동으로 저장돼요.'})),
     item('探','찾기','한자, 훈, 음으로 찾아요. 필터 버튼으로 급수, 상용 1800, 정렬(급수 순·획수 순)을 고를 수 있어요.'),
-    item('復','복습','새긴 글자가 정해진 날에 다시 나와요(1·3·7·16·35일 간격). 한자를 보고 뜻과 음을 고르면 돼요. 맞히면 간격이 늘고, 틀리면 다음 날 다시 나와요. ‘자형 퀴즈’는 옛 자형을 보고 한자를 맞히는 연습으로, 복습 일정에는 영향을 주지 않아요. ‘급수 시험’에서는 한국어문회 한자능력검정시험의 문제 유형(독음·훈음 등)을 급수별로 따로 연습할 수 있어요. 실제 시험처럼 답을 직접 써요. 모의고사와 나머지 유형은 차례로 열려요.'),
+    item('復','복습','새긴 글자가 정해진 날에 다시 나와요(1·3·7·16·35일 간격). 한자를 보고 뜻과 음을 고르면 돼요. 맞히면 간격이 늘고, 틀리면 다음 날 다시 나와요. ‘자형 퀴즈’는 옛 자형을 보고 한자를 맞히는 연습으로, 복습 일정에는 영향을 주지 않아요. ‘급수 시험’에서는 한국어문회 한자능력검정시험의 문제 유형(독음·훈음 등)을 급수별로 따로 연습할 수 있어요. 실제 시험처럼 답을 직접 써요. 한자쓰기와 부수는 손가락이나 마우스로 칸에 쓰거나(손글씨 인식), 한자 입력이 되는 키보드로 쓸 수 있어요. 뜻풀이는 모범 답안과 견주어 스스로 채점해요. 반의어·완성형은 7급까지는 보기에서 고르고, 6급Ⅱ부터는 직접 써요(실제 시험과 같아요). ‘모의고사’는 실제 시험처럼 시간을 재고, 답은 끝난 뒤 한꺼번에 채점해 합격·불합격과 틀린 문제를 보여 줘요. 장단음은 어문회만의 채점 기준이라 다루지 않아요.'),
     item('房','공방','당신은 상나라에서 골기(骨器)를 다루는 공방의 주인이에요.'),
     el('ul',{class:'gd-ul'},
       el('li',{text:'거북 등딱지 보관소 — 주제마다 등딱지가 있고, 새긴 글자는 주홍색, 복습 3단계(7일 간격)에 오른 글자는 금색으로 새겨져요.'}),
