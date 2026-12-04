@@ -1,4 +1,4 @@
-const CACHE='yuji-v106';
+const CACHE='yuji-v107';
 const CORE=["./","./index.html","./manifest.json","./icon-180.png","./icon-512.png","./data/core.json","./data/index.json"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{for(const u of CORE){try{await c.add(u)}catch(err){}}self.skipWaiting()}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
