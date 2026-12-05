@@ -482,9 +482,9 @@ header.top .tr{display:flex;align-items:center;gap:10px}
 .loading{padding:40px 0;text-align:center;color:var(--mute);font-size:13px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<style>/* 이스터에그: Frutiger Aero 테마 (data-skin="aero") */
+<style>/* Aero 테마 (data-skin="aero") */
 .aero-bg{display:none}.sndb{display:none!important}
-/* ===== Frutiger Aero skin (테스트판) ===== */
+/* ===== Aero skin ===== */
 html[data-skin="aero"]:root:root{
   --bg:#EAF8FF; --paper:rgba(255,255,255,.62); --ink:#0A3557; --mute:#3B6B8C; --line:rgba(110,180,225,.45);
   --cin:#0E86E0; --cin-soft:#D4EDFF; --verd:#23A43A; --verd-soft:#DBF6D3; --crack:#5FAFD8;
@@ -1538,7 +1538,16 @@ function gEnd(m){
   card.append(el('div',{class:'row2'},el('button',{class:'btn',onclick:()=>{GU=null;render()},text:'손님 목록'}),el('button',{class:'btn pri',onclick:()=>gStart(G.k),text:'다음 손님'})));
   m.append(card)}
 /* 오늘의 점복 */
-const BEGG=[['서민규','大吉','移','25살에 두바이로 이민가서 30억을 모았으며 두바이 왕과 친구먹었다.']];
+// 숨은 점괘: 여는 단어는 해시로만 두고, 내용은 그 단어로 잠가 둠(build/egg_mk.mjs로 만듦)
+const EGGS=[{"n":3,"h":"4faf9cc4c8bd19c127fdff7dca3530b5b970909629b3f0f7ecae201ac475adf1","iv":"ziHHy5UdJEvXWgii","d":"sYcZ/kYcUFxA4c4y17VS7Kpu1OoEn2mb2L69p3Xxv/ALeADY9VXfu2H3mY7T5FKqaeyY4SBy86SXQAcaRPMySRHkjWL+8irRAi/yVrUyCFTKH+EYpK/HWGnkgQl+M0RfIOTxvW7Dx3DEjD3+KnNh15tOn6asmkbDAoggmpJspYFQYD6zNzwJq5E="},{"n":0,"h":"407c59d8c7daddd947508baab17261493b8d3e90f6f17b41d9d27f6209980774","iv":"+7SXkFPhGKg0+9Rn","d":"52MyO9dyNgOVJ90V+3ySbGUB13oFbJBfxsZfk6qlgPpU/Pd79Mk4VuqifuZvvSU/or5irud00sKNY/dLtmfADCRn66+1iLBzF9e9z3NdwByyZ0Xb7WCP99FkAn5vQj1ZbOlS2z0LtRHKkxXPFTlSHOkPkTVQfEQ+VLkTI4ogdY0TWUx5YGjklqyy9Y6pWEWAowduspIWOzNBqx6wlIUERZCnVt79KUz8KHb+MCs+kpddPPoqSIWyhvmTV8bjjOy+RhLOPMwOia54hPJIIpYfnXs5+G64PctNQL1QRivL2PG0NOG8GnRPygl+9l1EK2Vu4gmwF3WFvSGz10Gp7gonUC3yDED/1FXLj5M/Jk6erURYc1O3QqmKJWwv7y1lLJkZhaUL4MTb6LlC7pFEqAamjj0OJivs0VaCG4IxYNCnIlvicAPlnMBAyZbNlCRsmA=="},{"n":0,"h":"8dad5c6c9cb1455d8ef96446b11efbd1ec1ffb2109e5eddb6463889c110dbd21","iv":"KiT12BhZaYw/w0ld","d":"otU0OqN9/ZtZeBX1vMFakeZ5XgTZVOn+vTaIGm7qcO5Wpu++KLnJp+M5TWoG2ATPCt+l4vPZv1U2dbo8xm1fzvAgWZbvdwzSpuzSb0XtoAIQL2BL+AfOSI+eg0VSdAk0PD3RnD6uqJ6MjOppQKlye+W3ltaz2x4WjNrJLdB5B9ikEIpr/CVCLSTxTeKaPXTGSkybpDMU/HcicAilo4dwyLsmji3pDJAeeAoCA1N02dxyKkwF4TjyZmVzJfp7i5DCZnhpJEheumOLTVI8WtqNiAzcBEPgJQSBOivx3ZSh51VnDBb28NTBSTguX5cOtFXWTCh5Y4LNHANJDOA9J+sgUy0iEfVeYNM7FctmS2EFc1YOIqMME0tqiB/bNvivDvWJDyqKxrlTjDicyKe7R98b0FaWv/QKjWHcVUtDIktrNNrD/r2peQ7bAgQdpt984Q=="},{"n":0,"h":"c023737331bd7059bc5e3faf020e920a4a184b5a45cb4bf8acee4d20296170cc","iv":"BvNjK7jWBGiQSx68","d":"52G12ZZ4XcYyEYO6VjYu+RBA4+JOh9H5GyErN8rFq4qoe/Ai5UWooaDvBIxe7B/GLXIbAHbZVDT5+vrqdqgfS3le9/RALqUvPvGAWn/d5Ve0bIAURsbxGt7QyCpQSI1PHOfMEUkyAbHtg0qOt3J0tcdhS8XIPpc0aAGTQkjfj8mxpXMpq7cPITV151ZcQaYmLZR4QqnWn8x5c+ZcyW+xkpwsJSVh2KDWbTq1i6ja3JaKtaneiez366u4+AeNDKIsAMJZTFC2NmNg+oLd4phZUiww5Nh/CMtgCuKtlZJKgaEMoC4hhOCu9IIEObDSXlp7SLTowgsXY3JnIBXKQi3viO0wWc7lyi0tmWJ8LVfNG9lHDyhSbc8hADCKpSlKUbCDBdlQy5bv1TkxEHy1BZwjMtpDexAOJs7DttGgainzxLit1Axsln0CDwgnkmRZ4A=="},{"n":0,"h":"e86d5d224768d8bc4cc93b053a7887366aa98617cfe0ee2730efbf78dd5303fd","iv":"zcJY2cq6QYwDZcAr","d":"0WfCxqKIdXpa33Dk+0RELO4qsI1Kp+HQaQan03VGOKBMyJ5c3i4VVX9bIk7o4Me3/2Z6bBXDmspwWEtxbOj/WOkN+wJIJPTSmpLyaLPgcJPJiDKeWAZqtn6/AdGDJDiUv4eWjD4Qgh1AiR+00a+W/By7PZVRh9j4D31N6ZTMrQOb3GnZDvLTbnjopzWDT1q/RHtsY+jDUS7ZcRErEX4jzaKYbP1Pq1SC3JID7HyXzOF6DCt5+PyNJkXEJFYJnPr9dCK+rZVercBd9dBc2Dj7rp3R1p0W9JlR8jcxbxADIBJpeJYUCVxJiD0wJ7A8sI8ji04j7aoRzAs8jYEkMv4uR4NZWT2GycUr/D4MvRR0MtK7J0mYpdqsUe+t+99oCTDRwhy0g40vEAXsSZuMOsuIDaPTxMF2kRukT5AwOJaBCNSw76VxnYlyvk9b/AKbqg=="}];
+const eggEnc=t=>new TextEncoder().encode(t),eggB64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function eggFind(q){const C=window.crypto&&crypto.subtle;if(!C)return null;const s=[...q.normalize('NFC').toLowerCase().replace(/\s/g,'')];
+  const H=async w=>[...new Uint8Array(await C.digest('SHA-256',eggEnc('yjj:'+w)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  for(const e of EGGS){const ws=e.n?Array.from({length:Math.max(0,s.length-e.n+1)},(_,i)=>s.slice(i,i+e.n).join('')):[s.join('')];
+    for(const w of ws){if(await H(w)!==e.h)continue;
+      const k=await C.importKey('raw',await C.digest('SHA-256',eggEnc('yjj-k:'+w)),'AES-GCM',false,['decrypt']);
+      return JSON.parse(new TextDecoder().decode(await C.decrypt({name:'AES-GCM',iv:eggB64(e.iv)},k,eggB64(e.d))))}}
+  return null}
 const BOK=[['大吉','대길','크게 길하다',15],['吉','길','길하다',35],['小吉','소길','조금 길하다',30],['凶','흉','흉하다',20]];
 let BQ='';
 function vBok(m){
@@ -1555,10 +1564,9 @@ function vBok(m){
     const crk=document.createElementNS(NS,'svg');crk.setAttribute('class','crk');crk.setAttribute('viewBox','0 0 220 60');
     const p=document.createElementNS(NS,'path');p.setAttribute('d','M10 30 H110 L126 12 M110 30 L124 50 M110 30 H150 L170 20 M150 30 L168 44');p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','2.5');p.setAttribute('stroke-linecap','round');crk.append(p);
     out.append(el('div',{class:'oracle'},crk),el('p',{class:'lead',style:'text-align:center',text:'등딱지가 갈라지고 있어요…'}));
-    const AEROQ=['푸티거 에어로','Frutiger Aero','푸르티거 에어로','frutiger aero','aero','Aero'];
-    const aeroEgg=AEROQ.includes(q)?['','大吉','水',(S.ws&&S.ws.aero)?'맑은 하늘, 초록 언덕, 비눗방울 속 미래 도시. 이미 열어 둔 Aero 테마가 공방에서 기다려요.':'맑은 하늘, 초록 언덕, 비눗방울 속 미래 도시가 열렸어요! 공방의 왕실 테마 아래에서 Aero 테마를 켤 수 있어요.']:null;
-    if(aeroEgg&&S.ws&&!S.ws.aero){S.ws.aero=1;save()}
-    const egg=aeroEgg||BEGG.find(x=>q.replace(/\s/g,'').includes(x[0]));
+    const P=await eggFind(q).catch(()=>null);let egg=null;
+    if(P&&P.aero){egg=['',P.r,P.c,(S.ws&&S.ws.aero)?P.m2:P.m1];if(S.ws&&!S.ws.aero){S.ws.aero=1;save()}}
+    else if(P)egg=['',P.r,P.c,P.m];
     let r=Math.random()*100,res=BOK[3];for(const b of BOK){if(r<b[3]){res=b;break}r-=b[3]}
     if(egg)res=BOK.find(b=>b[0]===egg[1]);
     else if(S.ws){const k=S.ws.bk=S.ws.bk||{d:0,h:0};if(res[0]==='大吉')k.d++;if(res[0]==='凶')k.h++;save()}
