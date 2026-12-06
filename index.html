@@ -780,7 +780,7 @@ async function initSync(){
     const id=await user.id();if(!id)return;
     dbDoc=db.doc('data/users/'+id+'/state');
     const snap=await Promise.race([dbDoc.get(),new Promise((_,r)=>setTimeout(()=>r(new Error('t')),10000))]);
-    const r=snap.exists?snap.data():null;
+    let r=null;if(snap.exists){try{r=JSON.parse(JSON.stringify(snap.data()))}catch(e){r=null}}
     if(r&&r.L&&(r.ts||0)>(S.ts||0)){S=Object.assign({L:{},st:{last:0,n:0},dn:{d:0,n:0}},r);try{localStorage.setItem('cheoum',JSON.stringify(S))}catch(e){};render()}
     else if(Object.keys(S.L).length){dbDoc.set(JSON.parse(JSON.stringify(S))).catch(()=>{})}
     setSync('동기화됨')
