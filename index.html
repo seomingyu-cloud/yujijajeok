@@ -771,6 +771,19 @@ const MODH={'地':'땅 지','坤':'땅 곤','山':'산 산','娘':'아가씨 낭
  '林':'숲 림','森':'숲 삼','文':'글 문','面':'얼굴 면','顔':'얼굴 안','毛':'털 모','毫':'털 호','髮':'머리털 발','黃':'누런 황','果':'과일 과','市':'시장 시','武':'굳셀 무','陸':'육지 륙',
  '講':'외울 강','誦':'외울 송','階':'계단 계','庫':'창고 고','倉':'창고 창','庾':'창고 유','鑛':'광석 광','鍾':'종 종','鏞':'큰 종 용','李':'자두 리','城':'성 성','常':'항상 상','申':'펼 신'};
 const hunOf=c=>HM[c]?HM[c][1]:'';
+const RAWH={};
+const JO=(w,a,b)=>{const ch=[...w].pop()||'';let k=ch.charCodeAt(0);if(!(k>=0xAC00&&k<=0xD7A3)){const y=HM[ch]?firstHun(ch).split(' ').pop():'';k=(y||'가').charCodeAt(0)}return w+((k-0xAC00)%28?a:b)};
+const DU=w=>{const f=w.charCodeAt(0)-0xAC00;if(f<0||f>11171)return w;const I=f/588|0,V=(f%588)/28|0,T=f%28;let ni=I;
+  if(I===5)ni=[2,6,12,17,20].includes(V)?11:2;else if(I===2&&[6,12,17,20].includes(V))ni=11;
+  return String.fromCharCode(0xAC00+ni*588+V*28+T)+w.slice(1)};
+function hunNotes(c){const raw=RAWH[c];if(!raw)return[];const out=[];
+  for(const p of raw.split(/, (?![^\[]*\])/)){const um=p.replace(/\[[^\]]*\]/g,'').trim().split(' ').pop();
+    for(const m of p.matchAll(/([^\s\[\]]+)\[([^\]]+)\]/g)){const w=m[1],x=m[2];
+      if(/^[가-힣\s,]+$/.test(x)){out.push('‘'+w+'’'+JO(w,'은','는').slice(w.length)+' '+x+'의 뜻이에요.');continue}
+      const xs=[...x];if(xs.length===1&&HM[x]&&SYL(x).includes(um)){out.push(JO(x,'은','는')+' '+JO(c,'과','와')+' 같은 글자예요.');continue}
+      const fh=k=>HM[k]?firstHun(k).replace(/\([^)]*\)/g,'').replace(/ {2,}/g,' ').trim():'';let rd=xs.length===1?fh(x):xs.map(k=>fh(k).split(' ').pop()).join('');if(xs.length>1&&rd)rd=DU(rd);
+      out.push('‘'+w+'’'+JO(w,'은','는').slice(w.length)+' '+x+(rd&&!rd.includes('undefined')&&rd.length>=xs.length?'('+rd+')':'')+'의 뜻이에요.')}}
+  return out}
 const firstHun=c=>hunOf(c).split(', ')[0]||'';
 
 /* ---------- state + sync ---------- */
@@ -877,7 +890,7 @@ async function openChar(c,list){
     wrap.append(v)}
   if(e.vo)wrap.append(el('p',{class:'nob',text:'갑골문에서 '+c+jo(c,'과','와')+' '+e.vo+jo(e.vo,'은','는')+' 같은 글자라 '+e.vo+'의 갑골문을 함께 보여 드려요'}));
   const meta=el('div',{class:'meta'});const gd=gradeOf(c);if(gd)meta.append(el('span',{class:'chip gr',text:gd}));if(TG[c])meta.append(el('span',{class:'chip k',text:'상용 1800'}));if(e.t)meta.append(el('span',{class:'chip',text:e.t}));if(e.a)meta.append(el('span',{class:'chip v',text:'이설 있음'}));
-  wrap.append(el('div',{class:'title'},el('div',{class:'kai',text:c}),el('div',{},el('div',{class:'hun',text:hunOf(c)||'훈음 정보 없음'}),MODH[c]?el('div',{class:'hun-mod',text:'요즘 말로는 ‘'+MODH[c]+'’'}):null,(e.k||e.kr)?el('div',{class:'stk',text:e.k?e.k[0]+'부'+(e.k[1]?' '+e.k[1]+'획':'')+' · 총 '+e.k[2]+'획':'총 '+e.kr+'획(참고)'}):null,meta)));
+  wrap.append(el('div',{class:'title'},el('div',{class:'kai',text:c}),el('div',{},el('div',{class:'hun',text:hunOf(c)||'훈음 정보 없음'}),MODH[c]?el('div',{class:'hun-mod',text:'요즘 말로는 ‘'+MODH[c]+'’'}):null,...hunNotes(c).map(t=>el('div',{class:'hun-mod',text:t})),(e.k||e.kr)?el('div',{class:'stk',text:e.k?e.k[0]+'부'+(e.k[1]?' '+e.k[1]+'획':'')+' · 총 '+e.k[2]+'획':'총 '+e.kr+'획(참고)'}):null,meta)));
   if(e.v)wrap.append(el('p',{class:'alt',text:'옛 자형은 같은 글자의 다른 모양(이체자) '+e.v+'의 자료예요.'}));
   if(e.s)wrap.append(el('p',{class:'story',text:e.s}));
   if(e.a)wrap.append(el('p',{class:'alt',text:'다른 풀이 · '+e.a}));
@@ -1966,7 +1979,7 @@ function credits(){
 (async()=>{
   try{[CORE,IDX,TG]=await Promise.all([J('data/core.json'),J('data/index.json'),J('data/tags.json').catch(()=>({}))])}
   catch(e){$('#main').replaceChildren(el('div',{class:'loading',text:'자료를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'}));return}
-  IDX.forEach((x,i)=>{HM[x[0]]=x;RK[x[0]]=i});
+  IDX.forEach((x,i)=>{if(x[1]&&x[1].includes('[')){RAWH[x[0]]=x[1];x[1]=x[1].replace(/\[[^\]]*\]/g,'').replace(/ {2,}/g,' ').replace(/ ,/g,',').trim()}HM[x[0]]=x;RK[x[0]]=i});
   render();initSync()})();
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 })();
