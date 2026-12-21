@@ -270,6 +270,8 @@ p.legend.rv-note{margin:12px 4px 0;text-align:left}
 .rv-alarm span:nth-child(2){flex:1}.rv-ai{font-family:var(--serif);color:var(--cin);font-size:16px}.rv-alarm em{font-style:normal;color:var(--mute)}
 .rv-tips{margin-top:14px}
 .rm .rm-l{display:flex;align-items:center;gap:12px;margin-top:14px}.rm .rm-l span{font-weight:600;font-size:15px;white-space:nowrap}.rm .rm-time{flex:1;max-width:200px}.rm h3{font-size:15px;margin:20px 0 6px}.rm ol{padding-left:20px;margin:0}.rm li{margin-bottom:4px;line-height:1.6}
+.rm-pics{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}.rm-pics summary{cursor:pointer;font-weight:600;font-size:14.5px}
+.rm-pics figure{margin:14px 0 0;text-align:center}.rm-pics img{width:100%;max-width:240px;height:auto;border-radius:14px;border:1px solid var(--line);display:block;margin:0 auto}.rm-pics figcaption{font-size:13.5px;line-height:1.6;margin-top:8px;text-align:left}
 .rv-tips{text-align:left;margin-top:14px}.rv-tips summary{cursor:pointer;font-weight:600;font-size:15px}.rv-tips h3{font-size:15px;margin:16px 0 6px}.rv-tips p,.rv-tips li{font-size:14px;line-height:1.7}.rv-tips ol{padding-left:20px;margin:0}.rv-tips li{margin-bottom:6px}.rv-tips .lead{margin-top:14px}
 
 .oracle{padding:10px 0}
@@ -1105,10 +1107,16 @@ function remindSheet(){closeSheet();sheet=el('div',{class:'sheet',role:'dialog',
     el('ol',{},el('li',{text:'내려받은 파일(yujijajeok-review.ics)을 열어요.'}),el('li',{text:'캘린더 화면이 나오면 ‘추가’ 또는 ‘모두 추가’를 눌러요.'}),el('li',{text:'아이폰에서 바로 열리지 않으면 ‘파일’ 앱의 다운로드 폴더에서 파일을 눌러 주세요.'})),
     el('h3',{text:'캘린더에 매일 보이는 게 불편하다면 (아이폰)'}),
     el('p',{text:'알림은 그대로 받으면서 캘린더 화면에서만 숨길 수 있어요.'}),
-    el('ol',{},el('li',{text:'캘린더 앱 아래 ‘캘린더’ → ‘캘린더 추가’로 ‘한자’ 캘린더를 만들어요.'}),
-      el('li',{text:'‘한자 복습’ 일정을 눌러 캘린더를 ‘한자’로 바꿔요. 처음 추가할 때 ‘한자’를 골라도 돼요.'}),
-      el('li',{text:'다시 ‘캘린더’ 목록에서 ‘한자’의 체크를 해제해요.'})),
-    el('p',{class:'lead',text:'‘한자’ 캘린더 옆 ⓘ의 ‘이벤트 알림’은 켜 둬야 알림이 와요. 숨긴 뒤 알림이 제때 오는지 한 번 확인해 주세요.'}),
+    el('ol',{},el('li',{text:'캘린더 앱 아래 ‘캘린더’ → ‘캘린더 추가’로 ‘한자 알림’ 캘린더를 만들어요.'}),
+      el('li',{text:'내려받은 파일을 추가할 때 캘린더를 ‘한자 알림’으로 골라요. 이미 추가했다면 ‘한자 복습’ 일정을 눌러 캘린더를 바꿔요.'}),
+      el('li',{text:'다시 ‘캘린더’ 목록에서 ‘한자 알림’의 체크를 해제해요.'})),
+    el('p',{class:'lead',text:'‘한자 알림’ 캘린더의 ‘이벤트 알림’은 켜 둬야 알림이 와요. 숨긴 뒤 알림이 제때 오는지 한 번 확인해 주세요.'}),
+    (()=>{const st=[['캘린더 앱 아래의 캘린더 버튼을 눌러요.'],['맨 아래 ‘Add Calendar(캘린더 추가)’를 눌러요.'],['다시 ‘Add Calendar(캘린더 추가)’를 골라요.'],
+      ['이름을 ‘한자 알림’으로 짓고, ‘Event Alerts(이벤트 알림)’가 켜져 있는지 확인한 뒤 ✓를 눌러요.'],['내려받은 파일을 열고 ‘Add To Calendar(캘린더에 추가)’를 눌러요.'],
+      ['넣을 캘린더로 ‘한자 알림’을 고르고 ✓를 눌러요.'],['일정이 ‘한자 알림’ 색으로 들어갔어요. 다시 캘린더 버튼을 눌러요.'],['‘한자 알림’의 체크를 해제해요.'],['캘린더 화면에서 일정이 사라졌어요. 알림은 그대로 와요.']];
+      const d=el('details',{class:'rm-pics'},el('summary',{text:'사진으로 보기 (아이폰)'}));
+      st.forEach(([t],i)=>d.append(el('figure',{},el('img',{src:'img/cal/'+(i+1)+'.jpg',alt:t,loading:'lazy',width:'360',height:'738'}),el('figcaption',{},el('b',{text:(i+1)+'. '}),t))));
+      return d})(),
     el('h3',{text:'바꾸거나 끄려면'}),
     el('p',{text:'시간을 바꾸려면 캘린더에서 기존 ‘한자 복습’ 일정(예전에 받은 ‘有旨字跡 한자 복습’ 포함)을 지우고 새 파일을 다시 추가해요. 반복 일정을 지울 때는 ‘이후 모든 이벤트 삭제’를 고르면 돼요. 알림을 끄려면 그 일정만 지우면 돼요. 시험 중에는 휴대폰의 집중 모드(방해 금지)를 켜 두면 알림이 오지 않아요.'}))}
 function rvTips(){const P=t=>el('p',{text:t}),H=t=>el('h3',{text:t});
