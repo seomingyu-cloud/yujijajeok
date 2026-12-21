@@ -106,6 +106,7 @@ h2.sec{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 4px;te
 
 /* char grid */
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:13px;padding:6px 0;margin-bottom:6px}
+.q-back{margin-bottom:2px}.q-back.warn{color:var(--cin);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
 .cell{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;position:relative}
 .cell .gl{width:52px;height:52px;color:var(--ink)}
@@ -1070,9 +1071,13 @@ function pickOthers(c,n,ok){
   if(out.length<n){const g=gradeOf(c),same=shuffle(IDX.filter(r=>r[3]===g).map(r=>r[0]));same.forEach(tryAdd)}
   if(out.length<n)shuffle(coreAll()).forEach(tryAdd);
   return out}
+function qBack(label,ask){const b=el('button',{class:'back q-back',text:label});let armed=false,tm=0;
+  b.addEventListener('click',()=>{if(ask&&!armed){armed=true;b.textContent='한 번 더 누르면 그만둬요 (기록은 남지 않아요)';b.classList.add('warn');tm=setTimeout(()=>{armed=false;b.textContent=label;b.classList.remove('warn')},3000);return}
+    clearTimeout(tm);Q=null;render();scrollTo(0,0)});return b}
 async function qView(m){
   if(Q.i>=Q.list.length)return finish(m);
   const c=Q.list[Q.i],e=await entry(c).catch(()=>null);if(!e){Q.i++;return render()}
+  m.append(qBack('← 복습 목록'));
   m.append(el('div',{class:'q-prog'},el('span',{text:(Q.kind==='shape'?'자형 퀴즈 ':Q.kind==='recall'?'떠올리기 연습 ':'')+(Q.i+1)+' / '+Q.list.length}),el('span',{text:'맞힘 '+Q.ok})));
   const card=el('div',{class:'rv-card'});m.append(card);
   let opts,es=null,mode;
@@ -1342,6 +1347,7 @@ function exChoiceQ(m,card,it){const X=exS();
 async function exQ(m){
   if(Q.i>=Q.list.length)return exFinish(m);
   const X=exS(),t=exT(),T=EXT.find(z=>z[0]===t),it=exIt(),isH=t==='hun';
+  m.append(qBack(Q.mock?'← 모의고사 그만두기':'← 급수 시험 목록',Q.mock));
   if(Q.mock)m.append(el('div',{class:'q-prog'},el('span',{text:Q.g+' 모의고사 '+(Q.i+1)+' / '+Q.list.length+' · '+T[1]}),el('span',{class:'ex-timer',text:(()=>{const r=Math.max(0,Q.end-Date.now());return String(r/6e4|0).padStart(2,'0')+':'+String((r/1e3|0)%60).padStart(2,'0')})()})));
   else m.append(el('div',{class:'q-prog'},el('span',{text:Q.g+' '+T[1]+' '+(Q.i+1)+' / '+Q.list.length}),el('span',{text:'맞힘 '+Q.ok})));
   const card=el('div',{class:'rv-card'});m.append(card);
