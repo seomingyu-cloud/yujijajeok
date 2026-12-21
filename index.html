@@ -1096,7 +1096,7 @@ async function saveICS(v){const f='yujijajeok-review.ics',txt=remindICS(v);const
 function remindSheet(){closeSheet();sheet=el('div',{class:'sheet',role:'dialog','aria-label':'복습 알림'});document.body.append(sheet);document.body.style.overflow='hidden';
   const w=el('div',{class:'wrap credits rm'});sheet.append(w);
   const tm=el('input',{type:'time',class:'ex-in rm-time',value:S.rm||'21:00','aria-label':'알림 시간'});
-  const go=el('button',{class:'btn pri',style:'width:100%;margin-top:12px',text:'캘린더 파일 내려받기 · 삭제하기',onclick:async()=>{const v=tm.value||'21:00';if(await saveICS(v)){S.rm=v;save()}}});
+  const go=el('button',{class:'btn pri',style:'width:100%;margin-top:12px',text:'캘린더 알림 설정하기 · 삭제하기',onclick:async()=>{const v=tm.value||'21:00';if(await saveICS(v)){S.rm=v;save()}}});
   w.append(el('div',{class:'bar2'},el('button',{onclick:()=>{closeSheet();render()},text:'← 닫기'})),el('h2',{class:'sec',text:'매일 복습 알림'}),
     el('p',{text:'휴대폰 캘린더에 매일 반복되는 ‘한자 복습’ 일정을 하루 종일 일정으로 넣어요. 날짜 맨 위에 작게 표시돼 다른 일정을 가리지 않고, 정한 시간이 되면 알림이 와요.'}),
     el('p',{class:'lead',text:'시험·수업·회의가 없는 시간을 골라 주세요. 알림은 매일 같은 시간에 오고, 복습할 글자 수는 알려 주지 않아요.'}),
