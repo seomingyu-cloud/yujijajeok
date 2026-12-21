@@ -250,6 +250,13 @@ h3{font-size:12px;letter-spacing:.12em;color:var(--mute);font-weight:600;margin:
 .opt.wrong{border-color:var(--cin);background:var(--cin-soft)}
 .fb{min-height:48px;margin-top:14px;font-size:14px}
 .rc{margin-top:14px}.rc-ans{font-size:24px;font-weight:600;margin:6px 0 4px}.rc-row{display:flex;gap:8px;margin-top:10px}
+.rv-list{display:flex;flex-direction:column;gap:10px}
+.rv-row{display:grid;grid-template-columns:40px minmax(0,1fr) 88px;align-items:center;gap:12px;height:72px;padding:0 14px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.rv-g{font-family:var(--serif);font-size:28px;font-weight:400;text-align:center;color:var(--cin)}
+.rv-t{display:flex;flex-direction:column;gap:2px;min-width:0}.rv-t strong{font-size:15.5px}.rv-t small{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-go{flex:none;width:88px;padding:10px 0;font-size:14px}
+p.legend.rv-note{margin:12px 4px 0;text-align:left}
+.rv-list+.rv-note+.rv-tips{margin-top:14px}
 .rv-tips{text-align:left;margin-top:14px}.rv-tips summary{cursor:pointer;font-weight:600;font-size:15px}.rv-tips h3{font-size:15px;margin:16px 0 6px}.rv-tips p,.rv-tips li{font-size:14px;line-height:1.7}.rv-tips ol{padding-left:20px;margin:0}.rv-tips li{margin-bottom:6px}.rv-tips .lead{margin-top:14px}
 
 .oracle{padding:10px 0}
@@ -1029,17 +1036,16 @@ function vReview(m){
     el('div',{},el('b',{text:due.length}),el('small',{text:'오늘 복습'})),
     el('div',{},el('b',{text:(S.st.last>=t-1?S.st.n:0)}),el('small',{text:'연속 복습일'}))));
   if(L.length<4){m.append(el('div',{class:'rv-empty'},glyph(CORE.chars['卜'].o[0]),el('p',{text:'글자를 네 개 이상 새기면 복습 점괘를 칠 수 있어요.'}),el('p',{class:'lead',text:'배우기에서 글자를 열고 ‘거북 등에 새기기’를 눌러 보세요.'}),el('button',{class:'btn pri',onclick:()=>{tab='learn';render()},text:'배우러 가기'})),rvTips());return}
-  const card=el('div',{class:'rv-card'});
-  if(due.length){card.append(el('p',{text:'오늘 다시 볼 글자가 '+due.length+'개 있어요. 한자를 보고 뜻과 음을 맞혀 보세요.'}),el('button',{class:'btn pri',onclick:()=>start(due.slice(0,20)),text:'복습 시작'}))}
-  else{const nx=Math.min(...L.map(c=>S.L[c].d));card.append(el('p',{text:'오늘 복습은 끝났어요. 다음 복습은 '+(nx-t)+'일 뒤예요.'}),el('button',{class:'btn',onclick:()=>start(shuffle(L.slice()).slice(0,10)),text:'그래도 10문제 더 풀기'}))}
-  m.append(card);
-  const qz=el('div',{class:'rv-card'});
-  qz.append(el('h2',{class:'sec',text:'자형 퀴즈'}),el('p',{class:'lead',text:'새긴 글자의 갑골문·금문을 보고 오늘날 한자를 맞혀요. 복습 일정에는 영향을 주지 않아요.'}),
-    el('button',{class:'btn',onclick:()=>start(shuffle(L.slice()).slice(0,10),'shape'),text:'자형 퀴즈 10문제'}));
-  const rc=el('div',{class:'rv-card'});
-  rc.append(el('h2',{class:'sec',text:'떠올리기 연습'}),el('p',{class:'lead',text:'새긴 글자를 보기 없이 떠올려 보고, 정답을 확인한 뒤 스스로 채점해요. 복습 일정에는 영향을 주지 않아요.'}),
-    el('button',{class:'btn',onclick:()=>start(shuffle(L.slice()).slice(0,10),'recall'),text:'떠올리기 연습 10문제'}));
-  m.append(qz,rc,rvTips())}
+  const row=(g,title,desc,btn,pri,fn)=>el('div',{class:'rv-row'},el('b',{class:'rv-g',text:g}),
+    el('div',{class:'rv-t'},el('strong',{text:title}),el('small',{text:desc})),
+    el('button',{class:'btn rv-go'+(pri?' pri':''),onclick:fn,text:btn}));
+  const nx=due.length?0:Math.min(...L.map(c=>S.L[c].d));
+  m.append(el('div',{class:'rv-list'},
+    due.length?row('復','오늘 복습','다시 볼 글자 '+due.length+'개','시작',true,()=>start(due.slice(0,20)))
+      :row('復','오늘 복습','끝났어요 · 다음은 '+(nx-t)+'일 뒤','10문제 더',false,()=>start(shuffle(L.slice()).slice(0,10))),
+    row('憶','떠올리기 연습','보기 없이 떠올리고 스스로 채점','10문제',false,()=>start(shuffle(L.slice()).slice(0,10),'recall')),
+    row('形','자형 퀴즈','옛 자형 보고 한자 맞히기','10문제',false,()=>start(shuffle(L.slice()).slice(0,10),'shape'))),
+    el('p',{class:'legend rv-note',text:'떠올리기 연습과 자형 퀴즈는 복습 일정에 영향을 주지 않아요.'}),rvTips())}
 function rvTips(){const P=t=>el('p',{text:t}),H=t=>el('h3',{text:t});
   return el('details',{class:'rv-card rv-tips'},el('summary',{text:'이렇게 복습하면 오래 기억해요'}),
     P('따로 시간을 내서 글자를 반복해 읽거나 외우려고 애쓸 필요는 크게 없어요. 다시 읽기보다 스스로 떠올리는 것이 훨씬 오래 남아요. 언제 다시 볼지는 앱이 계산하니까, 그날 나온 글자만 풀면 돼요.'),
