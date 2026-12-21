@@ -249,6 +249,7 @@ h3{font-size:12px;letter-spacing:.12em;color:var(--mute);font-weight:600;margin:
 .opt.right .gl{color:var(--verd)}
 .opt.wrong{border-color:var(--cin);background:var(--cin-soft)}
 .fb{min-height:48px;margin-top:14px;font-size:14px}
+.rc{margin-top:14px}.rc-ans{font-size:24px;font-weight:600;margin:6px 0 4px}.rc-row{display:flex;gap:8px;margin-top:10px}
 .oracle{padding:10px 0}
 .oracle .gl{width:150px;height:150px;margin:0 auto;color:var(--cin)}
 .oracle .crk{width:220px;height:60px;margin:0 auto;display:block;color:var(--crack)}
@@ -1059,6 +1060,15 @@ async function qView(m){
       card.append(el('div',{class:'q-stage',style:fc[1]==='b'?'color:var(--verd)':fc[1]==='o'?'':'color:var(--ink)'},glyph(hasO?e.o[Math.random()*e.o.length|0]:fc[0])),el('div',{class:'q-ask',text:'이 '+STQ[fc[1]]+' 오늘날 어떤 글자일까요?'}))}
     else{const allO=es.every(x=>x&&x.o&&x.o.length);
       card.append(el('div',{class:'q-big',text:c}),el('div',{class:'q-ask',text:firstHun(c)+' · '+(allO?'갑골문은':'옛 자형은')+' 어느 것일까요?'}))}
+  }else if(S.L[c]&&S.L[c].b>=3){
+    card.append(el('div',{class:'q-big',text:c}),el('div',{class:'q-ask',text:'보기 없이 뜻과 음을 떠올려 보세요.'}));
+    const box=el('div',{class:'rc'}),fb=el('div',{class:'fb'});card.append(box,fb);let done=false;
+    const fin=r=>{if(done)return;done=true;grade(c,r);if(r)Q.ok++;box.querySelector('.rc-row').remove();
+      fb.replaceChildren(el('div',{text:(r?'좋아요. ':'괜찮아요, 내일 다시 나와요. ')+(e.s?e.s.split('.')[0]+'.':'')}),el('button',{class:'btn pri',style:'margin-top:12px;width:100%',onclick:()=>{Q.i++;render()},text:Q.i+1<Q.list.length?'다음':'점괘 보기'}))};
+    box.append(el('button',{class:'btn',style:'width:100%',text:'정답 보기',onclick:()=>{
+      box.replaceChildren(el('div',{class:'rc-ans',text:firstHun(c)}),el('div',{class:'q-ask',text:'떠올린 것과 같았나요?'}),
+        el('div',{class:'rc-row'},el('button',{class:'btn',text:'못 떠올렸어요',onclick:()=>fin(false)}),el('button',{class:'btn pri',text:'떠올렸어요',onclick:()=>fin(true)})))}}));
+    return
   }else{
     mode='k2h';opts=shuffle([c,...pickOthers(c,3)]);
     card.append(el('div',{class:'q-big',text:c}),el('div',{class:'q-ask',text:'이 한자의 뜻과 음은 무엇일까요?'}))}
@@ -1870,7 +1880,7 @@ function guide(){
       el('li',{text:'낱말 — ‘이 글자가 들어간 낱말’의 다른 한자(점선 밑줄)를 누르면 그 글자로 넘어가요.'}),
       el('li',{text:'나만의 메모 — 글자마다 외우는 방법이나 떠오르는 것을 적어 둘 수 있어요. 자동으로 저장돼요.'})),
     item('探','찾기','한자, 훈, 음으로 찾아요. 필터 버튼으로 급수, 상용 1800, 정렬(급수 순·획수 순)을 고를 수 있어요.'),
-    item('復','복습','새긴 글자가 정해진 날에 다시 나와요(1·3·7·16·35일 간격). 한자를 보고 뜻과 음을 고르면 돼요. 맞히면 간격이 늘고, 틀리면 다음 날 다시 나와요. ‘자형 퀴즈’는 옛 자형을 보고 한자를 맞히는 연습으로, 복습 일정에는 영향을 주지 않아요. ‘급수 시험’에서는 한국어문회 한자능력검정시험의 문제 유형(독음·훈음 등)을 급수별로 따로 연습할 수 있어요. 실제 시험처럼 답을 직접 써요. 한자쓰기와 부수는 손가락이나 마우스로 칸에 쓰거나(손글씨 인식), 한자 입력이 되는 키보드로 쓸 수 있어요. 뜻풀이는 모범 답안과 견주어 스스로 채점해요. 반의어·완성형은 7급까지는 보기에서 고르고, 6급Ⅱ부터는 직접 써요(실제 시험과 같아요). ‘모의고사’는 실제 시험처럼 시간을 재고, 답은 끝난 뒤 한꺼번에 채점해 합격·불합격과 틀린 문제를 보여 줘요. 장단음은 어문회만의 채점 기준이라 다루지 않아요.'),
+    item('復','복습','새긴 글자가 정해진 날에 다시 나와요(1·3·7·16·35일 간격). 한자를 보고 뜻과 음을 고르면 돼요. 복습 3단계(금색)에 오른 글자는 보기 없이 먼저 떠올려 보고, 정답을 확인한 뒤 ‘떠올렸어요’·‘못 떠올렸어요’를 눌러요. 맞히면 간격이 늘고, 틀리면 다음 날 다시 나와요. ‘자형 퀴즈’는 옛 자형을 보고 한자를 맞히는 연습으로, 복습 일정에는 영향을 주지 않아요. ‘급수 시험’에서는 한국어문회 한자능력검정시험의 문제 유형(독음·훈음 등)을 급수별로 따로 연습할 수 있어요. 실제 시험처럼 답을 직접 써요. 한자쓰기와 부수는 손가락이나 마우스로 칸에 쓰거나(손글씨 인식), 한자 입력이 되는 키보드로 쓸 수 있어요. 뜻풀이는 모범 답안과 견주어 스스로 채점해요. 반의어·완성형은 7급까지는 보기에서 고르고, 6급Ⅱ부터는 직접 써요(실제 시험과 같아요). ‘모의고사’는 실제 시험처럼 시간을 재고, 답은 끝난 뒤 한꺼번에 채점해 합격·불합격과 틀린 문제를 보여 줘요. 장단음은 어문회만의 채점 기준이라 다루지 않아요.'),
     item('房','공방','당신은 상나라에서 골기(骨器)를 다루는 공방의 주인이에요.'),
     el('ul',{class:'gd-ul'},
       el('li',{text:'거북 등딱지 보관소 — 주제마다 등딱지가 있고, 새긴 글자는 주홍색, 복습 3단계(7일 간격)에 오른 글자는 금색으로 새겨져요.'}),
