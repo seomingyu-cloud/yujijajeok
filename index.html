@@ -250,7 +250,7 @@ h3{font-size:12px;letter-spacing:.12em;color:var(--mute);font-weight:600;margin:
 .opt.wrong{border-color:var(--cin);background:var(--cin-soft)}
 .fb{min-height:48px;margin-top:14px;font-size:14px}
 .rv-tips{text-align:left;margin-top:14px}.rv-tips summary{cursor:pointer;font-weight:600;font-size:15px}.rv-tips h3{font-size:15px;margin:16px 0 6px}.rv-tips p,.rv-tips li{font-size:14px;line-height:1.7}.rv-tips ol{padding-left:20px;margin:0}.rv-tips li{margin-bottom:6px}.rv-tips .lead{margin-top:14px}
-.rc{margin-top:14px}.rc-ans{font-size:24px;font-weight:600;margin:6px 0 4px}.rc-row{display:flex;gap:8px;margin-top:10px}
+
 .oracle{padding:10px 0}
 .oracle .gl{width:150px;height:150px;margin:0 auto;color:var(--cin)}
 .oracle .crk{width:220px;height:60px;margin:0 auto;display:block;color:var(--crack)}
@@ -1043,9 +1043,9 @@ function rvTips(){const P=t=>el('p',{text:t}),H=t=>el('h3',{text:t});
     el('ol',{},
       el('li',{},el('b',{text:'처음 배울 때 한 번은 제대로 보기. '}),'글자를 새길 때 옛 자형과 해설을 읽고 ‘그래서 이런 모양이구나’ 하고 이해해 두세요. 이야기로 이해한 글자가 훨씬 잘 떠올라요.'),
       el('li',{},el('b',{text:'복습 날을 지키기. '}),'정해진 날에 떠올려야 효과가 있어요. 며칠씩 건너뛰면 이미 잊은 뒤에 보게 돼요. 하루 몇 분이면 되니 매일 하는 게 핵심이에요.'),
-      el('li',{},el('b',{text:'떠올릴 때는 진짜로 애쓰기. '}),'바로 정답을 보지 말고 몇 초라도 떠올려 보세요. 조금 힘들게 떠올릴수록 오래 남아요. 떠올리지 못했어도 정답을 확인하는 것만으로 도움이 돼요. ‘떠올렸어요’는 정직하게 눌러야 일정이 제대로 맞춰져요.')),
+      el('li',{},el('b',{text:'떠올릴 때는 진짜로 애쓰기. '}),'보기를 고르기 전에, 또 훈음을 쓰기 전에 먼저 머릿속으로 떠올려 보세요. 조금 힘들게 떠올릴수록 오래 남아요. 떠올리지 못했어도 ‘모르겠어요’를 누르고 정답을 확인하는 것만으로 도움이 돼요.')),
     H('복습은 이렇게 진행돼요'),
-    P('맞히면 다음 복습까지 간격이 1·3·7·16·35일로 늘고, 틀리면 다음 날 다시 나와요. 새로 배운 글자는 보기에서 고르고, 3단계(금색)에 오른 글자는 보기 없이 먼저 떠올려 봐요.'),
+    P('맞히면 다음 복습까지 간격이 1·3·7·16·35일로 늘고, 틀리면 다음 날 다시 나와요. 1일째·3일째 복습은 보기에서 고르고, 7일째 복습(3단계, 금색)부터는 보기 없이 훈음을 직접 써요.'),
     H('복습만으로 채워지지 않는 것'),
     P('복습은 ‘한자를 보고 뜻과 음 떠올리기’ 한 방향만 연습해요. 뜻과 음을 보고 한자를 쓰거나 낱말 속에서 읽는 힘은 위의 ‘급수 시험’ 연습으로 채워 주세요.'),
     el('p',{class:'lead',text:'정리하면, 평소에 애쓰지 않아도 되는 게 아니라 복습 시간에만 제대로 애쓰면 돼요.'}))}
@@ -1075,13 +1075,23 @@ async function qView(m){
     else{const allO=es.every(x=>x&&x.o&&x.o.length);
       card.append(el('div',{class:'q-big',text:c}),el('div',{class:'q-ask',text:firstHun(c)+' · '+(allO?'갑골문은':'옛 자형은')+' 어느 것일까요?'}))}
   }else if(S.L[c]&&S.L[c].b>=3){
-    card.append(el('div',{class:'q-big',text:c}),el('div',{class:'q-ask',text:'보기 없이 뜻과 음을 떠올려 보세요.'}));
-    const box=el('div',{class:'rc'}),fb=el('div',{class:'fb'});card.append(box,fb);let done=false;
-    const fin=r=>{if(done)return;done=true;grade(c,r);if(r)Q.ok++;box.querySelector('.rc-row').remove();
-      fb.replaceChildren(el('div',{text:(r?'좋아요. ':'괜찮아요, 내일 다시 나와요. ')+(e.s?e.s.split('.')[0]+'.':'')}),el('button',{class:'btn pri',style:'margin-top:12px;width:100%',onclick:()=>{Q.i++;render()},text:Q.i+1<Q.list.length?'다음':'점괘 보기'}))};
-    box.append(el('button',{class:'btn',style:'width:100%',text:'정답 보기',onclick:()=>{
-      box.replaceChildren(el('div',{class:'rc-ans',text:firstHun(c)}),el('div',{class:'q-ask',text:'떠올린 것과 같았나요?'}),
-        el('div',{class:'rc-row'},el('button',{class:'btn',text:'못 떠올렸어요',onclick:()=>fin(false)}),el('button',{class:'btn pri',text:'떠올렸어요',onclick:()=>fin(true)})))}}));
+    card.append(el('div',{class:'q-big',text:c}),el('div',{class:'q-ask',text:'이 한자의 훈(뜻)과 음(소리)을 쓰세요.'}));
+    const inp=el('input',{class:'ex-in',type:'text',lang:'ko',autocomplete:'off',autocapitalize:'off',spellcheck:'false',enterkeyhint:'done','aria-label':'훈과 음',placeholder:'예: 배울 학'});
+    const go=el('button',{class:'btn pri',type:'submit',text:'답 쓰기'}),fm=el('form',{class:'ex-form'},inp,go),fb=el('div',{class:'fb'});
+    const idk=el('button',{type:'button',class:'ex-ov',text:'모르겠어요'});
+    card.append(fm,el('p',{class:'legend',style:'margin:6px 0 0',text:'띄어쓰기는 상관없어요.'}),idk,fb);
+    let done=false;const snap=Object.assign({},S.L[c]);const next=()=>{Q.i++;render()};
+    const fin=v=>{done=true;inp.readOnly=true;idk.remove();go.textContent=Q.i+1<Q.list.length?'다음':'점괘 보기';
+      const r=!!v&&exHunOK(c,v);inp.classList.add(r?'right':'wrong');grade(c,r);if(r)Q.ok++;
+      const ans=c+' ('+hunOf(c)+(MODH[c]?' · 요즘 말로 '+MODH[c]:'')+')';
+      fb.replaceChildren(el('div',{class:'ex-res',text:(r?'맞았어요. ':'아쉬워요. 정답은 ')+ans}),e.s?el('p',{class:'legend',style:'margin:6px 0',text:e.s.split('.')[0]+'.'}):null);
+      if(!r&&v){const ov=el('button',{type:'button',class:'ex-ov',text:'내 답도 맞는 훈이에요'});
+        ov.addEventListener('click',()=>{Object.assign(S.L[c],snap);grade(c,true);Q.ok++;inp.classList.replace('wrong','right');ov.replaceWith(el('span',{class:'legend',text:'맞은 것으로 고쳤어요'}));m.querySelector('.q-prog span:last-child').textContent='맞힘 '+Q.ok});
+        fb.append(el('p',{class:'legend',style:'margin:6px 0 2px',text:'앱에 없는 다른 훈으로 쓴 경우에만 눌러 주세요.'}),ov)}
+      m.querySelector('.q-prog span:last-child').textContent='맞힘 '+Q.ok;go.focus()};
+    fm.addEventListener('submit',ev=>{ev.preventDefault();if(done)return next();const v=inp.value.trim();if(!v){inp.focus();return}fin(v)});
+    idk.addEventListener('click',()=>{if(!done)fin('')});
+    setTimeout(()=>inp.focus(),50);
     return
   }else{
     mode='k2h';opts=shuffle([c,...pickOthers(c,3)]);
@@ -1894,7 +1904,7 @@ function guide(){
       el('li',{text:'낱말 — ‘이 글자가 들어간 낱말’의 다른 한자(점선 밑줄)를 누르면 그 글자로 넘어가요.'}),
       el('li',{text:'나만의 메모 — 글자마다 외우는 방법이나 떠오르는 것을 적어 둘 수 있어요. 자동으로 저장돼요.'})),
     item('探','찾기','한자, 훈, 음으로 찾아요. 필터 버튼으로 급수, 상용 1800, 정렬(급수 순·획수 순)을 고를 수 있어요.'),
-    item('復','복습','새긴 글자가 정해진 날에 다시 나와요(1·3·7·16·35일 간격). 한자를 보고 뜻과 음을 고르면 돼요. 복습 3단계(금색)에 오른 글자는 보기 없이 먼저 떠올려 보고, 정답을 확인한 뒤 ‘떠올렸어요’·‘못 떠올렸어요’를 눌러요. 맞히면 간격이 늘고, 틀리면 다음 날 다시 나와요. ‘자형 퀴즈’는 옛 자형을 보고 한자를 맞히는 연습으로, 복습 일정에는 영향을 주지 않아요. ‘급수 시험’에서는 한국어문회 한자능력검정시험의 문제 유형(독음·훈음 등)을 급수별로 따로 연습할 수 있어요. 실제 시험처럼 답을 직접 써요. 한자쓰기와 부수는 손가락이나 마우스로 칸에 쓰거나(손글씨 인식), 한자 입력이 되는 키보드로 쓸 수 있어요. 뜻풀이는 모범 답안과 견주어 스스로 채점해요. 반의어·완성형은 7급까지는 보기에서 고르고, 6급Ⅱ부터는 직접 써요(실제 시험과 같아요). ‘모의고사’는 실제 시험처럼 시간을 재고, 답은 끝난 뒤 한꺼번에 채점해 합격·불합격과 틀린 문제를 보여 줘요. 장단음은 어문회만의 채점 기준이라 다루지 않아요.'),
+    item('復','복습','새긴 글자가 정해진 날에 다시 나와요(1·3·7·16·35일 간격). 한자를 보고 뜻과 음을 고르면 돼요. 복습 3단계(7일 간격, 금색)부터는 보기 없이 훈음을 직접 써서 답해요. 맞히면 간격이 늘고, 틀리면 다음 날 다시 나와요. ‘자형 퀴즈’는 옛 자형을 보고 한자를 맞히는 연습으로, 복습 일정에는 영향을 주지 않아요. ‘급수 시험’에서는 한국어문회 한자능력검정시험의 문제 유형(독음·훈음 등)을 급수별로 따로 연습할 수 있어요. 실제 시험처럼 답을 직접 써요. 한자쓰기와 부수는 손가락이나 마우스로 칸에 쓰거나(손글씨 인식), 한자 입력이 되는 키보드로 쓸 수 있어요. 뜻풀이는 모범 답안과 견주어 스스로 채점해요. 반의어·완성형은 7급까지는 보기에서 고르고, 6급Ⅱ부터는 직접 써요(실제 시험과 같아요). ‘모의고사’는 실제 시험처럼 시간을 재고, 답은 끝난 뒤 한꺼번에 채점해 합격·불합격과 틀린 문제를 보여 줘요. 장단음은 어문회만의 채점 기준이라 다루지 않아요.'),
     item('房','공방','당신은 상나라에서 골기(骨器)를 다루는 공방의 주인이에요.'),
     el('ul',{class:'gd-ul'},
       el('li',{text:'거북 등딱지 보관소 — 주제마다 등딱지가 있고, 새긴 글자는 주홍색, 복습 3단계(7일 간격)에 오른 글자는 금색으로 새겨져요.'}),
