@@ -1084,9 +1084,9 @@ function remindICS(v){const[h,mi]=v.split(':').map(Number),d=new Date();d.setDat
   const p=n=>String(n).padStart(2,'0'),day=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()),now=new Date(),u=now.getUTCFullYear()+p(now.getUTCMonth()+1)+p(now.getUTCDate())+'T'+p(now.getUTCHours())+p(now.getUTCMinutes())+p(now.getUTCSeconds())+'Z';
   const url=appURL();
   return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//yujijajeok//review//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH',
-    'BEGIN:VEVENT','UID:yujijajeok-review@seomingyu-cloud.github.io','DTSTAMP:'+u,'DTSTART:'+day+'T'+p(h)+p(mi)+'00','DURATION:PT10M','RRULE:FREQ=DAILY',
-    'SUMMARY:有旨字跡 한자 복습','DESCRIPTION:오늘 복습할 한자를 확인해 보세요.\\n'+url,'URL:'+url,
-    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:有旨字跡 한자 복습','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
+    'BEGIN:VEVENT','UID:yujijajeok-review-allday@seomingyu-cloud.github.io','DTSTAMP:'+u,'DTSTART;VALUE=DATE:'+day,'DURATION:P1D','RRULE:FREQ=DAILY','TRANSP:TRANSPARENT',
+    'SUMMARY:한자 복습','DESCRIPTION:오늘 복습할 한자를 확인해 보세요.\\n'+url,'URL:'+url,
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:한자 복습','TRIGGER:PT'+h+'H'+(mi?mi+'M':''),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
 async function saveICS(v){const f='yujijajeok-review.ics',txt=remindICS(v);const dl=await dlCap();
   if(dl){try{const r=await dl.save({filename:f,data:txt});if(r&&r.status==='saved')toast('캘린더 파일을 저장했어요');return true}
     catch(e){const c=e&&e.code;if(c==='declined')return false;if(c==='rate_limited'){toast('잠시 뒤 다시 눌러 주세요');return false}
@@ -1098,13 +1098,13 @@ function remindSheet(){closeSheet();sheet=el('div',{class:'sheet',role:'dialog',
   const tm=el('input',{type:'time',class:'ex-in rm-time',value:S.rm||'21:00','aria-label':'알림 시간'});
   const go=el('button',{class:'btn pri',style:'width:100%;margin-top:12px',text:'캘린더 파일 내려받기',onclick:async()=>{const v=tm.value||'21:00';if(await saveICS(v)){S.rm=v;save()}}});
   w.append(el('div',{class:'bar2'},el('button',{onclick:()=>{closeSheet();render()},text:'← 닫기'})),el('h2',{class:'sec',text:'매일 복습 알림'}),
-    el('p',{text:'휴대폰 캘린더에 매일 반복되는 ‘有旨字跡 한자 복습’ 일정을 넣어요. 정한 시간이 되면 캘린더 알림이 와요.'}),
+    el('p',{text:'휴대폰 캘린더에 매일 반복되는 ‘한자 복습’ 일정을 하루 종일 일정으로 넣어요. 날짜 맨 위에 작게 표시돼 다른 일정을 가리지 않고, 정한 시간이 되면 알림이 와요.'}),
     el('p',{class:'lead',text:'시험·수업·회의가 없는 시간을 골라 주세요. 알림은 매일 같은 시간에 오고, 복습할 글자 수는 알려 주지 않아요.'}),
     el('label',{class:'rm-l'},el('span',{text:'알림 시간'}),tm),go,
     el('h3',{text:'내려받은 뒤'}),
     el('ol',{},el('li',{text:'내려받은 파일(yujijajeok-review.ics)을 열어요.'}),el('li',{text:'캘린더 화면이 나오면 ‘추가’ 또는 ‘모두 추가’를 눌러요.'}),el('li',{text:'아이폰에서 바로 열리지 않으면 ‘파일’ 앱의 다운로드 폴더에서 파일을 눌러 주세요.'})),
     el('h3',{text:'바꾸거나 끄려면'}),
-    el('p',{text:'시간을 바꾸려면 캘린더에서 기존 ‘有旨字跡 한자 복습’ 일정을 지우고 새 파일을 다시 추가해요. 알림을 끄려면 그 일정만 지우면 돼요. 시험 중에는 휴대폰의 집중 모드(방해 금지)를 켜 두면 알림이 오지 않아요.'}))}
+    el('p',{text:'시간을 바꾸려면 캘린더에서 기존 ‘한자 복습’ 일정(예전에 받은 ‘有旨字跡 한자 복습’ 포함)을 지우고 새 파일을 다시 추가해요. 반복 일정을 지울 때는 ‘이후 모든 이벤트 삭제’를 고르면 돼요. 알림을 끄려면 그 일정만 지우면 돼요. 시험 중에는 휴대폰의 집중 모드(방해 금지)를 켜 두면 알림이 오지 않아요.'}))}
 function rvTips(){const P=t=>el('p',{text:t}),H=t=>el('h3',{text:t});
   return el('details',{class:'rv-card rv-tips'},el('summary',{text:'이렇게 복습하면 오래 기억해요'}),
     P('따로 시간을 내서 글자를 반복해 읽거나 외우려고 애쓸 필요는 없어요. 다시 읽기보다 스스로 떠올리는 것이 훨씬 오래 남아요. 언제 다시 볼지는 앱이 계산하니까, 그날 나온 글자만 풀면 돼요.'),
